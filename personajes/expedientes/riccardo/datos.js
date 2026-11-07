@@ -1,37 +1,35 @@
 window.personaje = {
-    nombre: "Riccardo",
-    alias: "No tiene",
-    edad: "Desconocida",
-    altura: "Desconocida",
-    estado: "Activo",
-    afiliacion: "Bastión",
-    departamento: "Militar",
-    cargo: "Desconocido",
-    trabajo: "Estudiante",
-    poder: "Desconocido",
-    linaje: "Desconocido",
-    prodigio: "Desconocido",
-    familia: "Desconocido",
-    relaciones: "Hera: Mejor amiga",
-    lugarDeNacimiento: "Italia.",
-    descripcion: "Desconocida",
-    historia: "Desconocido.",
-    frasesCelebres: [
-        " "
-    ],
-    galeria: [
-        "./imagenes/riccardo1.png",
-        "./imagenes/riccardo2.png",
-        "./imagenes/riccardo3.png"
-    ],
-    documentos: [
-        {
-            numero: "01",
-            nombre: "",
-            tipo: "",
-            fecha: "",
-            descripcion: "",
-            contenido: ""
-        }
-    ]
+  nombre: "Riccardo",
+  alias: "No tiene",
+  edad: "Desconocida",
+  altura: "Desconocida",
+  estado: "Activo",
+  afiliacion: "Bastión",
+  departamento: "Militar",
+  cargo: "Desconocido",
+  trabajo: "Estudiante",
+  poder: "Desconocido",
+  linaje: "Desconocido",
+  prodigio: "Desconocido",
+  familia: "Desconocido",
+  relaciones: "Hera: Mejor amiga",
+  lugarDeNacimiento: "Italia.",
+  descripcion: "Desconocida",
+  historia: "Desconocido.",
+  frasesCelebres: [" "],
+  galeria: [
+    "../../../imagenes/personajes/Riccardo/Riccardo (1).png",
+    "../../../imagenes/personajes/Riccardo/Riccardo (2).png",
+    "../../../imagenes/personajes/Riccardo/Riccardo (3).png",
+  ],
+  documentos: [
+    {
+      numero: "01",
+      nombre: "",
+      tipo: "",
+      fecha: "",
+      descripcion: "",
+      contenido: "",
+    },
+  ],
 };
