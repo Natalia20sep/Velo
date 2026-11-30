@@ -127,6 +127,11 @@ const galleryImages = [
   "../../imagenes/ships/Zarek y Elara/Zarek y Elara (1).png",
 ];
 
+// La carpeta `imagenes/ships` se retiró del proyecto. Mantener esta galería
+// vacía evita solicitar rutas que ya no existen hasta que se añadan imágenes
+// nuevas.
+galleryImages.length = 0;
+
 /* =========================================================
    ELEMENTOS
    ========================================================= */
