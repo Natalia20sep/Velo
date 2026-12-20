@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
         button.type = "button";
         button.className = "nav-dropdown-btn nav-world-toggle";
         button.setAttribute("aria-label", "Abrir apartados de " + label);
+        button.textContent = "Apartados";
         const menu = document.createElement("div");
         menu.className = "nav-dropdown-menu";
         items.forEach(([name, path]) => {
@@ -76,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.setAttribute("aria-expanded", "false");
     navLinks.id ||= "velo-nav-links";
     toggle.setAttribute("aria-controls", navLinks.id);
-    toggle.textContent = "☰";
+    toggle.textContent = "Menú";
     nav.insertBefore(toggle, navLinks);
 
     const mobileQuery = window.matchMedia("(max-width: 800px)");
@@ -118,6 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     toggle.addEventListener("click", () => {
         const open = nav.classList.toggle("nav-open");
+        if (!open) dropdowns.forEach((item) => item.classList.remove("is-open"));
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
         syncNavigationAccessibility();
@@ -148,7 +150,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
     mobileQuery.addEventListener("change", () => {
-        if (!mobileQuery.matches) nav.classList.remove("nav-open");
+        if (!mobileQuery.matches) {
+            nav.classList.remove("nav-open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Abrir menú de navegación");
+        }
         dropdowns.forEach((item) => item.classList.remove("is-open"));
         syncNavigationAccessibility();
     });

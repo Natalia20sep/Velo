@@ -242,3 +242,61 @@ body main :is(p, .relation-entry, .file-text, .geo-record-body, .archive-documen
         transform: none; background: none; font: 500 .65rem/1.2 Arial, sans-serif; letter-spacing: .08em;
     }
 }
+
+
+/* Navegación móvil de las páginas interiores. */
+@media (max-width: 800px) {
+  body > nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 68px; padding: 14px 6%;
+  }
+  body > nav .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 68px; min-height: 44px; padding: .6rem 1rem;
+    border: 1px solid rgba(255,255,255,.45); background: transparent;
+    color: #fff; font: 500 .78rem/1.2 Arial, sans-serif; cursor: pointer;
+  }
+  body > nav .navlinks {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 0;
+    width: 100%; max-height: calc(100dvh - 68px); overflow-y: auto;
+    overscroll-behavior: contain; padding: .75rem 6% 1.5rem;
+    background: #621a48; border-bottom: 1px solid rgba(215,173,96,.35);
+  }
+  body > nav.nav-open .navlinks { display: flex; }
+  body > nav .navlinks > a,
+  body > nav .navlinks > .nav-dropdown > .nav-world-link {
+    display: flex; align-items: center; min-height: 48px; padding: .75rem 0;
+    color: #f2eee8; font: 500 .78rem/1.2 Arial, sans-serif;
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  body > nav .navlinks > .nav-dropdown {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0; border-top: 1px solid rgba(255,255,255,.12);
+  }
+  body > nav .navlinks > .nav-dropdown > .nav-world-link { flex: 1 1 auto; width: auto; }
+  body > nav .navlinks > .nav-dropdown > .nav-world-toggle {
+    position: static; display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 auto; width: auto; height: auto; min-width: 88px; min-height: 44px;
+    padding: .65rem .8rem; overflow: visible; clip-path: none; white-space: normal;
+    border: 1px solid rgba(239,209,139,.38); background: transparent; color: #efd18b;
+    font: 500 .65rem/1.2 Arial, sans-serif; letter-spacing: .08em; cursor: pointer;
+  }
+  body > nav .navlinks > .nav-dropdown > .nav-world-toggle::before,
+  body > nav .navlinks > .nav-dropdown > .nav-world-toggle::after { content: none; display: none; }
+  body > nav .navlinks > .nav-dropdown > .nav-dropdown-menu {
+    position: static; display: none; flex: 0 0 100%; width: 100%; min-width: 0;
+    max-height: none; margin: 0 0 .75rem; padding: .35rem 0; overflow: visible;
+    opacity: 1; visibility: visible; transform: none;
+    border: 1px solid rgba(215,173,96,.28); background: #53123b;
+  }
+  body > nav .navlinks > .nav-dropdown.is-open > .nav-dropdown-menu { display: block; }
+  body > nav .navlinks > .nav-dropdown > .nav-dropdown-menu a {
+    display: flex; align-items: center; min-height: 44px; padding: .65rem 1rem;
+    color: #f2eee8; font-size: .78rem; line-height: 1.4;
+  }
+  body > nav .navlinks > a[aria-current],
+  body > nav .navlinks > .nav-dropdown > .nav-world-link[aria-current] { color: #efd18b; }
+  body > nav :is(a, button):focus-visible { outline: 2px solid #efd18b; outline-offset: 3px; }
+}
