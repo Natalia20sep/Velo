@@ -1,0 +1,244 @@
+/* VELO: cielo ciruela y luz de nebulosa violeta. */
+:root {
+    --bg: #080609;
+    --bg-soft: #211b20;
+    --panel: #211b20;
+    --panel2: #450d25;
+    --panel3: #57234f;
+    --gold: #d7ad60;
+    --gold-light: #efd18b;
+    --gold-dark: #9d742f;
+    --violet: #57234f;
+    --fuchsia: #810c48;
+}
+
+html { background-color: #080609; }
+body,
+body.mundo-page,
+body[data-galaxy],
+body[data-galaxy="dossiers"] {
+    background-color: #261921;
+    background-image:
+        radial-gradient(circle, rgba(255, 220, 247, .52) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 186, 237, .36) 0 1px, transparent 1.5px),
+        radial-gradient(ellipse at 8% 23%, rgba(110, 22, 75, .31), transparent 36%),
+        radial-gradient(ellipse at 72% 45%, rgba(99, 28, 77, .24), transparent 40%),
+        radial-gradient(ellipse at 48% 72%, rgba(120, 17, 74, .14), transparent 35%),
+        linear-gradient(140deg, #080609, #211b20 48%, #280f20);
+    background-size: 173px 173px, 239px 239px, auto, auto, auto, auto;
+    background-position: 0 0, 67px 98px, center, center, center, center;
+    background-attachment: fixed;
+}
+
+body:not([data-galaxy]) .hero { background-color: #2d1622; }
+.hero-image {
+    background:
+        linear-gradient(90deg, rgba(41, 24, 33, .9) 5%, rgba(51, 20, 34, .62) 52%, rgba(54, 19, 35, .2)),
+        linear-gradient(0deg, #261921, transparent 35%),
+        url('../imagenes/portada-lunaterra-nebulosa.jpg') center / cover;
+}
+.characters { background: linear-gradient(120deg, #391123, #371323); }
+.story { background: radial-gradient(ellipse at center, #49122e, #2f1622 72%); }
+/* Navegación, cabeceras y pies comparten el cielo ciruela y violeta. */
+body > nav,
+body[data-galaxy="dossiers"] > nav,
+.topbar {
+    background: linear-gradient(110deg, rgba(49, 21, 34, .96), rgba(48, 21, 34, .96));
+    border-color: rgba(223, 176, 210, .2);
+}
+.nav-dropdown-menu {
+    background: linear-gradient(145deg, #460e26, #3b1124);
+    border-color: rgba(223, 176, 210, .24);
+}
+.mundo-hero, .bastion-hero, .entidad-hero, .editorial-header,
+.gallery-header, .relations-header {
+    background: radial-gradient(ellipse at 20% 30%, rgba(102, 27, 76, .12), transparent 70%);
+}
+.site-footer, body > footer:not(.site-footer) {
+    background: linear-gradient(110deg, #321422, #371323);
+    border-color: rgba(223, 176, 210, .2);
+}
+.site-footer.velo-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 3rem 6%;
+    color: var(--muted);
+}
+.velo-footer-brand {
+    color: var(--ink);
+    font: bold 1.55rem/1.7 Georgia, serif;
+    letter-spacing: .3em;
+    text-decoration: none;
+}
+.velo-footer-brand span { color: var(--gold); font-size: .65em; }
+.velo-footer p { margin: 0; font: italic 1rem/1.7 Georgia, serif; }
+@media (max-width: 800px) {
+    .topbar nav { background: #3b1124; }
+    .site-footer.velo-footer { align-items: flex-start; flex-direction: column; }
+}
+/* Desplegables de la portada, con la misma jerarquía que las páginas interiores. */
+.topbar .nav-dropdown { position: relative; }
+.topbar .nav-dropdown-btn {
+    padding: 0; border: 0; background: transparent; color: inherit;
+    font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+}
+.topbar .nav-dropdown-menu {
+    position: absolute; top: 100%; right: 0; min-width: 210px;
+    padding: 12px 0; border: 1px solid rgba(223, 176, 210, .24);
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+}
+.topbar .nav-dropdown:is(:hover, :focus-within, .is-open) .nav-dropdown-menu {
+    opacity: 1; visibility: visible; transform: translateY(0);
+}
+.topbar .nav-dropdown-menu a { display: block; padding: 10px 16px; line-height: 1.4; }
+.topbar .nav-dropdown-btn:is(:hover, :focus-visible) { color: var(--gold); }
+/* Sección activa y enlace principal de Mundo. */
+.navlinks > a[aria-current],
+.navlinks > .nav-dropdown > .nav-world-link[aria-current],
+.navlinks > .nav-dropdown > .nav-active,
+.topbar nav > a[aria-current] {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: .55em;
+    text-decoration-thickness: 1px;
+}
+.nav-dropdown:has(> .nav-world-link) { display: flex; align-items: center; gap: .35rem; }
+.navlinks .nav-world-toggle,
+.topbar .nav-world-toggle { width: auto; min-height: 0; padding: 0 .1rem; font-size: .85rem; }
+.navlinks .nav-world-toggle::before { content: none; }
+/* Puente invisible para que el desplegable no se cierre al bajar el puntero. */
+.navlinks .nav-dropdown-menu::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; }
+body[data-galaxy="world"] .mundo-section-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+body[data-galaxy="world"] .mundo-section-row { min-height: 260px; padding: clamp(2rem, 3vw, 3rem); }
+body[data-galaxy="world"] .mundo-section-copy h2 { font-size: clamp(1.8rem, 2.4vw, 2.5rem); }
+@media (max-width: 800px) {
+    .nav-dropdown:has(> .nav-world-link) { flex-wrap: wrap; gap: 0; }
+    .navlinks .nav-world-link { flex: 1; display: flex; align-items: center; padding: 17px 7vw; }
+    .navlinks .nav-world-toggle { min-height: 48px; padding: 0 7vw; }
+    .nav-dropdown:has(> .nav-world-link) > .nav-dropdown-menu { flex-basis: 100%; }
+}
+@media (max-width: 800px) {
+    .topbar .nav-dropdown-menu { position: static; display: none; opacity: 1; visibility: visible; transform: none; }
+    .topbar .nav-dropdown.is-open .nav-dropdown-menu { display: block; margin-top: 12px; }
+    body[data-galaxy="world"] .mundo-section-list { grid-template-columns: 1fr; }
+}
+body[data-galaxy="dossiers"] .dossier-hero,
+.world-introduction,
+.editorial-card,
+.mundo-section-row,
+.organizacion-card,
+.universidad-link,
+.faction-grid > a,
+body[data-galaxy="geography"] .mundo-mapa,
+body[data-galaxy="dossiers"] .connection-card {
+    background: linear-gradient(135deg, #49122e, #400f24 90%);
+}
+
+/* Tarjetas y documentos: azul violáceo oscuro. */
+.character-card,
+#personajes .character-card,
+.character-featured-card,
+body[data-galaxy="geography"] .lugar-ficha,
+.archive-query, .archive-document, .archive-record, .archive-card, .archive-row,
+.bastion-ficha, .bastion-symbol, .timeline-story-grid article {
+    background: #430e25;
+}
+
+/* Menús, ventanas y zonas de lectura conservan la misma base azul. */
+.nav-dropdown-menu, .archive-image-window, .geo-record-window, .geo-viewer-window,
+.image-modal-window, .document-modal-window, .relations-filter-options,
+.relations-filter-options select option, .relations-detail,
+body[data-galaxy="dossiers"] .story-reader-content {
+    background-color: #381223;
+}
+.relations-detail { background-image: linear-gradient(145deg, #450d26, #351323); }
+
+/* Al interactuar, las superficies pasan del azul al violeta profundo. */
+.mundo-section-row:is(:hover, :focus-within),
+.organizacion-card:is(:hover, :focus-within),
+.universidad-link:is(:hover, :focus-visible),
+.editorial-card:is(:hover, :focus-within),
+.faction-grid > a:is(:hover, :focus-visible),
+.character-card:is(:hover, :focus-within),
+#personajes .character-card:is(:hover, :focus-within),
+.character-featured-card:is(:hover, :focus-visible),
+body[data-galaxy="geography"] .lugar-ficha:is(:hover, :focus-within),
+body[data-galaxy="dossiers"] .connection-card:is(:hover, :focus-within) {
+    background: linear-gradient(135deg, #521c43, #420e25 90%);
+}
+.nav-dropdown-menu a:is(:hover, :focus-visible),
+body[data-galaxy="dossiers"] .dossier-step:is(:hover, :focus-visible),
+body[data-galaxy="dossiers"] .back-button:is(:hover, :focus-visible),
+body[data-galaxy="dossiers"] .connection-links a:is(:hover, :focus-visible),
+body[data-galaxy="dossiers"] .story-reader summary:is(:hover, :focus-visible) {
+    background: linear-gradient(110deg, #521c43, #420e25);
+}
+
+
+/* Menú reducido, con la misma disposición que la portada. */
+@media (max-width: 800px) {
+  body > nav { position: fixed; display: flex; align-items: center; justify-content: space-between; padding: 20px 6%; }
+  body > nav .nav-toggle { display: block; width: auto; height: auto; padding: .6rem 1rem; border: 1px solid #ffffff55; background: none; color: white; font: 500 .78rem/1.2 Arial, sans-serif; cursor: pointer; }
+  body > nav .navlinks { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 2rem; max-height: calc(100vh - 70px); overflow-y: auto; padding: 1.5rem 6%; background: #3b1124; }
+  body > nav.nav-open .navlinks { display: flex; }
+  body > nav .navlinks > a, body > nav .navlinks > .nav-dropdown > .nav-dropdown-btn, body > nav .navlinks .nav-world-link { min-height: 0; padding: 0; color: var(--ink); font: 500 .78rem/1.2 Arial, sans-serif; }
+  body > nav .navlinks > .nav-dropdown { position: relative; border: 0; }
+  body > nav .navlinks > .nav-dropdown > .nav-dropdown-btn { display: inline-block; width: auto; }
+  body > nav .navlinks > .nav-dropdown > .nav-dropdown-btn::before { content: none; }
+  body > nav .navlinks > .nav-dropdown:has(> .nav-world-link) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  body > nav .navlinks > .nav-dropdown > .nav-world-link { flex: 0 0 auto; display: inline-block; width: auto; }
+  body > nav .navlinks > .nav-dropdown > .nav-world-toggle { width: auto; padding: 0 .1rem; font-size: .85rem; }
+  body > nav .navlinks .nav-dropdown-menu { position: static; display: none; flex-basis: 100%; min-width: 210px; max-height: none; margin: 0; padding: 12px 0; overflow: visible; opacity: 1; visibility: visible; transform: none; border: 1px solid rgba(223,176,210,.24); background: linear-gradient(145deg,#460e26,#3b1124); }
+  body > nav .navlinks .nav-dropdown.is-open > .nav-dropdown-menu { display: block; margin-top: 12px; }
+  body > nav .navlinks .nav-dropdown-menu a { display: block; min-height: 0; padding: 10px 16px; line-height: 1.4; }
+  body > nav .navlinks .nav-dropdown-menu::before { display: none; }
+}
+
+
+/* Navegación en fucsia VELO y acentos dorados visibles. */
+body > nav, body[data-galaxy="dossiers"] > nav, .topbar {
+    background: linear-gradient(110deg, #59133e, #731b51);
+    border-color: rgba(215, 173, 96, .3);
+}
+body > nav .nav-dropdown-menu, .topbar .nav-dropdown-menu {
+    background: linear-gradient(145deg, #5d1645, #762154);
+    border-color: rgba(215, 173, 96, .32);
+}
+.navlinks > a[aria-current], .navlinks > .nav-dropdown > .nav-world-link[aria-current],
+.navlinks > .nav-dropdown > .nav-active, .topbar nav > a[aria-current],
+.topbar .nav-dropdown-btn:is(:hover, :focus-visible), .navlinks a:is(:hover, :focus-visible),
+.navlinks .nav-dropdown-btn:is(:hover, :focus-visible) { color: #efd18b; }
+body main :is(p, .relation-entry, .file-text, .geo-record-body, .archive-document-text) a,
+.geo-record-body p a, .archive-document-text a, .relations-file a {
+    color: #e7bd6b; text-decoration: underline; text-underline-offset: .2em;
+}
+body main :is(p, .relation-entry, .file-text, .geo-record-body, .archive-document-text) a:is(:hover, :focus-visible),
+.geo-record-body p a:is(:hover, :focus-visible), .archive-document-text a:is(:hover, :focus-visible),
+.relations-file a:is(:hover, :focus-visible) { color: #ffe2a0; }
+@media (max-width: 800px) {
+    .topbar nav, body > nav .navlinks { background: #621a48; }
+    body > nav .navlinks .nav-dropdown-menu, .topbar .nav-dropdown-menu { background: linear-gradient(145deg, #5d1645, #762154); }
+    body > nav .navlinks > a[aria-current], body > nav .navlinks > .nav-dropdown > .nav-world-link[aria-current],
+    body > nav .navlinks > .nav-dropdown > .nav-active { color: #efd18b; }
+}
+
+
+/* Mundo conserva el desplegable sin mostrar la flecha. */
+.topbar .nav-world-toggle, .navlinks .nav-world-toggle {
+    position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 800px) {
+    .topbar .nav-world-toggle, body > nav .navlinks > .nav-dropdown > .nav-world-toggle {
+        position: static; width: auto; height: auto; min-height: 0; padding: .3rem .4rem;
+        overflow: visible; clip-path: none; font-size: 0; color: var(--gold);
+    }
+    .topbar .nav-world-toggle::after, body > nav .navlinks .nav-world-toggle::after {
+        content: "Apartados"; position: static; display: inline; width: auto; height: auto;
+        transform: none; background: none; font: 500 .65rem/1.2 Arial, sans-serif; letter-spacing: .08em;
+    }
+}

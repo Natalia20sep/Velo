@@ -12,8 +12,13 @@
 @import url('css/sellado.css');
 @import url('css/galeria.css');
 @import url('css/presentacion.css');
-@import url('css/cosmos-arcano.css');
 @import url('css/directorio-mundo.css');
 @import url("css/accesibilidad-navegacion.css");
 @import url("css/archivo-lectura.css");
 @import url("css/amplitud-escritorio.css");
+/* Acabado común de las páginas interiores, a juego con la nueva portada. */
+@import url("css/nueva-identidad.css");
+/* Identidad común de las páginas interiores, alineada con la portada. */
+@import url("css/velo-unificado.css");
+@import url("css/experiencia.css");
+@import url("css/tono-nocturno.css");

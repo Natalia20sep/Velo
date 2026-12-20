@@ -1,0 +1,93 @@
+/* Páginas editoriales y rutas de exploración del universo VELO. */
+.world-introduction {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    padding: clamp(2rem, 5vw, 4rem);
+    background: linear-gradient(120deg, #291821, #1a1519 75%);
+    border: 1px solid rgba(155, 130, 123, .16);
+}
+.world-kicker {
+    color: #d7ad60;
+    font: 600 .8rem/1.5 Arial, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.world-introduction h2, .world-explore-heading h2, .editorial-title {
+    margin: .35rem 0 1rem;
+    color: #f2eee8;
+    font: 400 clamp(2rem, 3.5vw, 3.7rem)/1.12 Georgia, serif;
+    letter-spacing: 0;
+}
+.world-introduction h2 em, .editorial-title em { color: #d7ad60; font-weight: 400; }
+.world-introduction p:not(.world-kicker), .editorial-lede,
+.editorial-card p, .editorial-section p {
+    color: #c9c4ca;
+    font: 1rem/1.8 Georgia, serif;
+}
+.world-link, .editorial-link {
+    display: inline-block;
+    margin-top: .75rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid #7a6260;
+    color: #d7ad60;
+    font: 600 .8rem/1.5 Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.world-explore-heading { margin-top: 5rem; }
+.mundo-section-list { margin-top: 2rem; }
+@media (min-width: 1000px) {
+    .mundo-section-list { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+}
+.editorial-page {
+    width: min(1400px, 88%);
+    margin: 0 auto;
+    padding: 135px 0 6rem;
+}
+.editorial-header { max-width: 760px; margin-bottom: 3.5rem; }
+.editorial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.editorial-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: linear-gradient(145deg, #291821, #1a1519);
+    border: 1px solid rgba(155, 130, 123, .18);
+}
+.editorial-card h2, .editorial-section h2 {
+    margin: .5rem 0;
+    color: #f2eee8;
+    font: 400 1.8rem/1.2 Georgia, serif;
+}
+.editorial-card .editorial-link { margin-top: auto; align-self: flex-start; }
+.editorial-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 1.5rem; }
+.editorial-section { max-width: 850px; margin: 4rem 0; padding: 0; }
+.reading-page { max-width: 850px; }
+.reading-prose { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(155, 130, 123, .2); }
+.reading-prose p { margin: 0 0 1.4rem; color: #d7d1d6; font: 1.05rem/1.9 Georgia, serif; }
+.story-reading-link { display: inline-block; margin: 1rem 0 0 1rem; color: #d7ad60; text-decoration: underline; text-underline-offset: .25em; font: .9rem/1.5 Arial, sans-serif; }
+.editorial-next { margin-top: 4rem; padding: 2rem 0 0; border-top: 1px solid rgba(155, 130, 123, .2); }
+.character-featured { margin: 0 auto 4rem; padding: 0; }
+.world-introduction::after, .editorial-section::after, .editorial-next::after, .character-featured::after { display: none; }
+.character-featured-heading { margin-bottom: 1.5rem; }
+.character-featured-heading h2 { font: 400 2rem/1.2 Georgia, serif; color: #f2eee8; }
+.character-featured-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.character-featured-card { display: block; position: relative; overflow: hidden; background: #1c171c; }
+.character-featured-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
+.character-featured-card:hover img { transform: scale(1.03); }
+.character-featured-card span { display: block; padding: 1rem; color: #f2eee8; font: 1.2rem/1.2 Georgia, serif; }
+.character-featured-card small { display: block; margin-top: .4rem; color: #d7ad60; font: .8rem/1.4 Arial, sans-serif; }
+@media (max-width: 800px) {
+    .world-introduction { grid-template-columns: 1fr; }
+    .editorial-grid { grid-template-columns: 1fr; }
+    .character-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .character-featured-card img { transition: none; } }
+/* Ilustraciones y documentos en el lector de relatos. */
+.story-document .archive-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+.story-document .archive-image { margin: 0; padding: .6rem; background: #381223; border: 1px solid rgba(155, 130, 123, .2); }
+.story-document .archive-image img { width: 100%; height: auto; }
+.story-document .archive-image figcaption { padding: .7rem .2rem .2rem; color: var(--gold); font: .85rem/1.5 Arial,sans-serif; }
+.story-document .archive-document-text { color: var(--muted); line-height: 1.85; }

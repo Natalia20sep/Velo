@@ -3,205 +3,222 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>VELO</title>
     <meta
       name="description"
-      content="Cruza el umbral de VELO: explora Lunaterra, sus personajes, organizaciones y los registros que sobrevivieron al olvido."
+      content="Descubre el universo de VELO y los secretos de Lunaterra."
     />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="stylesheet" href="estilos.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
+    <title>VELO — El mundo al otro lado</title>
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="nuevo-velo.css" />
+    <link rel="stylesheet" href="css/escala-elegante.css" />
+    <link rel="stylesheet" href="css/tono-nocturno.css" />
   </head>
-
-  <body data-galaxy="home">
-    <nav>
-      <a class="logo" href="index.html">VELO</a>
-      <div class="navlinks">
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio">VELO<span>✦</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">
+        Menú
+      </button>
+      <nav id="menu" aria-label="Navegación principal">
+        <a href="#inicio" aria-current="page">Inicio</a>
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-btn">Mundo</button>
+          <a class="nav-world-link" href="mundo/mundo.html">Mundo</a>
+          <button
+            class="nav-dropdown-btn nav-world-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-label="Abrir apartados de Mundo"
+          ></button>
           <div class="nav-dropdown-menu">
-            <a href="mundo/mundo.html">Mundo</a
-            ><a href="mundo/historia/historia.html">Historia</a
+            <a href="mundo/historia/historia.html">Historia</a
             ><a href="mundo/cronologia/cronologia.html">Cronología</a
             ><a href="mundo/geografia/geografia.html">Geografía</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-btn">Organizaciones</button>
+          <a class="nav-world-link" href="personajes/index.html">Personajes</a>
+          <button class="nav-dropdown-btn nav-world-toggle" type="button" aria-expanded="false" aria-label="Abrir apartados de Personajes"></button>
           <div class="nav-dropdown-menu">
-            <a href="organizaciones/organizaciones.html">Organizaciones</a
-            ><a href="organizaciones/bastion/bastion.html">Bastión</a
-            ><a href="organizaciones/origen/origen.html">Origen</a
-            ><a href="organizaciones/soma/soma.html">SOMA</a
-            ><a href="organizaciones/reah/reah.html">REAH</a>
-          </div>
-        </div>
-        <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-btn">Personajes</button>
-          <div class="nav-dropdown-menu">
-            <a href="personajes/personajes.html">Personajes</a
+            <a href="personajes/personajes.html">Expedientes</a
             ><a href="personajes/relaciones/relaciones.html">Relaciones</a
             ><a href="personajes/galeria/galeria.html">Galería</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-btn">Archivos</button>
+          <a class="nav-world-link" href="organizaciones/organizaciones.html">Organizaciones</a>
+          <button class="nav-dropdown-btn nav-world-toggle" type="button" aria-expanded="false" aria-label="Abrir apartados de Organizaciones"></button>
           <div class="nav-dropdown-menu">
-            <a href="archivo/archivo.html">Archivos</a
-            ><a href="archivo/aviso/aviso.html">Aviso</a>
+            <a href="organizaciones/bastion/bastion.html">Bastión</a
+            ><a href="organizaciones/origen/origen.html">Origen</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-btn">Información</button>
+          <a class="nav-world-link" href="archivo/index.html">Archivo</a>
+          <button class="nav-dropdown-btn nav-world-toggle" type="button" aria-expanded="false" aria-label="Abrir apartados de Archivo"></button>
           <div class="nav-dropdown-menu">
-            <a href="presentacion/presentacion.html">Presentación</a
+            <a href="archivo/archivo.html">Archivo Central</a
+            ><a href="relatos/index.html">Relatos</a
+            ><a href="presentacion/presentacion.html">Presentaciones</a
             ><a href="irl/irl.html">IRL</a>
           </div>
         </div>
-      </div>
-    </nav>
-
-    <!-- UMBRAL DE ENTRADA -->
-    <header class="hero" id="inicio">
-      <div class="hero-constellation" aria-hidden="true">
-        <span class="hero-orbit orbit-one"></span>
-        <span class="hero-orbit orbit-two"></span>
-        <span class="hero-star star-one"></span>
-        <span class="hero-star star-two"></span>
-        <span class="hero-star star-three"></span>
-      </div>
-      <div class="hero-content">
-        <div class="eyebrow">Umbral de VELO · acceso parcial</div>
-        <p class="hero-signal">
-          Somos anomalías en un mundo en el que creemos poder elegir.
-        </p>
-        <h1>VELO</h1>
-        <p class="bastion-history-opening">
-          <strong
-            ><em>— VIGILANCIA DE ERRORES, LAGUNAS Y OMISIONES —</em></strong
-          >
-        </p>
-        <h2>Todo deja rastro, incluso aquello que nunca existió</h2>
-        <p class="hero-lede">
-          Un universo de historias entrelazadas, destinos inciertos y mundos por
-          descubrir. Nada existe de forma aislada, y cada historia es una pieza
-          de algo mucho más grande:
-          <a href="mundo/historia/historia.html">Lunaterra</a>.
-        </p>
-        <a class="hero-descent" href="#umbral"
-          >Cruzar el umbral <span aria-hidden="true">↓</span></a
-        >
-      </div>
+      </nav>
     </header>
 
     <main>
-      <section class="threshold" id="umbral" aria-labelledby="threshold-title">
-        <div class="threshold-image">
-          <img
-            src="mundo/imagenes/lunaterra.jpeg"
-            alt="Una vista de Lunaterra bajo un cielo fantástico"
-          />
-        </div>
-        <div class="threshold-copy">
-          <span class="threshold-kicker">Señal detectada</span>
-          <h2 id="threshold-title">
-            Una historia que aún tiene páginas por revelar.
-          </h2>
-          <p>
-            <a href="mundo/historia/historia.html">Lunaterra</a> parecía un
-            mundo corriente, hasta que las brechas, las competencias y los
-            recuerdos imposibles empezaron a dejar huella.
+      <section class="hero" id="inicio">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Vigilancia de Errores, Lagunas y Omisiones</p>
+          <h1>VELO</h1>
+          <p class="hero-quote">
+            Hay verdades que esperan<br />ser descubriertas.
           </p>
-          <p>
-            Su historia sigue incompleta. Los fragmentos conservados permiten
-            acercarse a ella, aunque no siempre ofrecen respuestas.
-          </p>
+          <p>Lunaterra esconde mucho más de lo que sus habitantes imaginan.</p>
+          <a class="button" href="#mundo">Descubrir Lunaterra</a>
         </div>
       </section>
 
-      <section class="constellation-routes" aria-labelledby="routes-title">
-        <header class="routes-heading">
-          <span>Una primera ruta</span>
-          <h2 id="routes-title">Tres formas de entrar en VELO.</h2>
-        </header>
-        <div class="route-grid">
-          <a class="route-card route-world" href="mundo/historia/historia.html"
-            ><span>01 · Conocer el mundo</span
-            ><strong>Seguir la primera grieta</strong
-            ><small
-              >Una entrada a la historia de Lunaterra y a aquello que siempre
-              estuvo bajo su superficie.</small
-            ></a
-          >
-          <a class="route-card route-people" href="personajes/personajes.html"
-            ><span>02 · Seguir un nombre</span
-            ><strong>Encontrar a sus habitantes</strong
-            ><small
-              >Abre un expediente y sigue sus vínculos con personas, lugares y
-              acontecimientos.</small
-            ></a
-          >
-          <a class="route-card route-archive" href="archivo/archivo.html"
-            ><span>03 · Investigar una pista</span
-            ><strong>Consultar el Archivo Central</strong
-            ><small
-              >Informes, objetos y documentos que conservan fragmentos de lo
-              ocurrido.</small
-            ></a
-          >
-        </div>
-      </section>
-
-      <section
-        class="home-index discovery-index"
-        id="indice"
-        aria-labelledby="discovery-title"
-      >
-        <header class="home-index-head">
-          <span class="home-index-kicker"
-            >Archivo Central · señal intermitente</span
-          >
-          <h2 id="discovery-title">Un registro ha llamado tu atención.</h2>
-          <p class="home-index-description">
-            Cada visita puede abrir una pista distinta.
-          </p>
-        </header>
-        <article class="discovery-card" aria-live="polite" aria-atomic="true">
-          <div class="discovery-mark" aria-hidden="true">✦</div>
-          <div class="discovery-copy">
-            <span class="discovery-code" id="discovery-code"
-              >Buscando señal…</span
-            >
-            <h3 id="discovery-record-title">Sintonizando el Archivo Central</h3>
-            <p id="discovery-summary">
-              Un momento. Los registros disponibles están siendo localizados.
+      <section class="section" id="mundo">
+        <p class="label">✦ &nbsp; El mundo de VELO</p>
+        <div class="columns">
+          <h2>Todo mundo tiene<br /><em>sus grietas.</em></h2>
+          <div>
+            <p>
+              Lunaterra se parece a un mundo que conocemos: tiene ciudades,
+              universidades y vidas cotidianas. Pero también existen personas
+              capaces de hacer lo imposible, brechas que conectan con el Velo y
+              organizaciones que investigan aquello que otros prefieren ignorar.
             </p>
-            <a id="discovery-link" href="archivo/archivo.html"
-              >Abrir registro <span aria-hidden="true">→</span></a
-            >
+            <a class="link" href="mundo/mundo.html">Conocer Lunaterra</a>
           </div>
-          <button
-            class="discovery-refresh"
-            id="discovery-refresh"
-            type="button"
+        </div>
+      </section>
+
+      <section class="section characters" id="personajes">
+        <div class="columns">
+          <div>
+            <p class="label">✦ &nbsp; Personajes e Historias</p>
+            <h2>Los personajes de <em>VELO</em></h2>
+          </div>
+        </div>
+        <div class="character-grid">
+          <a
+            class="portrait"
+            href="personajes/expedientes/expediente.html?personaje=syra"
           >
-            Otra señal <span aria-hidden="true">↻</span>
-          </button>
-        </article>
+            <img
+              src="imagenes/retratos-ligeros/foto_perfil_syra.jpg"
+              alt="Syra Vael"
+              loading="lazy"
+            />
+            <div>
+              <h3>Syra Vael</h3>
+              <span>Tejedora de recuerdos</span>
+            </div>
+          </a>
+          <a
+            class="portrait"
+            href="personajes/expedientes/expediente.html?personaje=lysara"
+          >
+            <img
+              src="imagenes/retratos-ligeros/foto_perfil_lysara.jpg"
+              alt="Lysara"
+              loading="lazy"
+            />
+            <div>
+              <h3>Lysara</h3>
+              <span>Kosmos</span>
+            </div>
+          </a>
+          <a
+            class="portrait"
+            href="personajes/expedientes/expediente.html?personaje=garret"
+          >
+            <img
+              src="imagenes/retratos-ligeros/foto_perfil_garret.jpg"
+              alt="Garret"
+              loading="lazy"
+            />
+            <div>
+              <h3>Garret</h3>
+              <span>Telépata</span>
+            </div>
+          </a>
+          <a
+            class="portrait"
+            href="personajes/expedientes/expediente.html?personaje=hera"
+          >
+            <img
+              src="imagenes/retratos-ligeros/foto_perfil_hera.jpg"
+              alt="Hera"
+              loading="lazy"
+            />
+            <div>
+              <h3>Hera</h3>
+              <span>Invocadora de Sangre</span>
+            </div>
+          </a>
+        </div>
+        <div class="center">
+          <a class="button outline" href="personajes/personajes.html"
+            >Explorar todos los personajes</a
+          >
+        </div>
+      </section>
+
+      <section class="section" id="facciones">
+        <div class="columns">
+          <div>
+            <p class="label">✦ &nbsp; Poder y conocimiento</p>
+            <h2>Tendréis que<br /><em>elegir.</em></h2>
+          </div>
+        </div>
+        <div class="faction-grid">
+          <a href="organizaciones/bastion/bastion.html"
+            ><small>Custodes Propugnaculi</small>
+            <h3>Bastión</h3>
+            <p>
+              Una organización ancestral dedicada a proteger Lunaterra,
+              investigar lo sobrenatural y vigilar las brechas.
+            </p>
+            <b>Conocer Bastión</b></a
+          >
+          <a href="organizaciones/origen/origen.html"
+            ><small>Custodes Originis</small>
+            <h3>Origen</h3>
+            <p>
+              La búsqueda del conocimiento se transformó en una obsesión por
+              controlar aquello que escapaba a la comprensión humana.
+            </p>
+            <b>Conocer Origen</b></a
+          >
+        </div>
+      </section>
+
+      <section class="section story" id="historia">
+        <p class="label">✦ &nbsp; Las cenizas nunca mueren</p>
+        <h2>Los archivos de<br /><em>Lunaterra.</em></h2>
+        <p>
+          Un diario, una carta o una imagen pueden conservar aquello que una
+          historia no cuenta de una sola vez.
+        </p>
+        <a class="button" href="archivo/archivo.html"
+          >Explorar relatos y archivo</a
+        >
+        <div class="sub-links">
+          <a href="mundo/historia/historia.html">Historia de Lunaterra</a
+          ><a href="mundo/geografia/geografia.html">Lugares</a
+          ><a href="personajes/galeria/galeria.html">Galería</a>
+        </div>
       </section>
     </main>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="site-footer"><span class="site-footer-brand">VELO · LUNATERRA</span><p class="site-footer-epigraph">No todas las estrellas señalan el camino de regreso.</p><a class="site-footer-top" href="#">Volver arriba <span aria-hidden="true">↑</span></a></footer>
-
-    <script src="archivo/datos.js"></script>
-    <script src="js/inicio-descubrimiento.js"></script>
-    <script src="js/core.js"></script>
-    <script src="js/efectos.js"></script>
+    <footer>
+      <a class="brand" href="#inicio">VELO<span>✦</span></a>
+      <p>Todo deja rastro, incluso aquello que nunca existió.</p>
+    </footer>
+    <script src="personajes/relaciones/datos.js"></script>
+    <script src="nuevo-velo.js"></script>
   </body>
 </html>

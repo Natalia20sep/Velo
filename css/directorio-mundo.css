@@ -114,8 +114,8 @@
 .lugar-ficha {
     border: 1px solid var(--line-soft);
     background: linear-gradient(110deg,
-            rgba(9, 18, 38, .52),
-            rgba(9, 18, 38, .2));
+            rgba(27, 22, 26, .52),
+            rgba(27, 22, 26, .2));
     transition:
         border-color .25s ease,
         background .25s ease;
@@ -123,10 +123,10 @@
 
 .lugar-ficha:hover,
 .lugar-ficha[open] {
-    border-color: rgba(200, 167, 107, .38);
+    border-color: rgba(143, 119, 114, .38);
     background: linear-gradient(110deg,
-            rgba(20, 27, 48, .72),
-            rgba(9, 18, 38, .34));
+            rgba(36, 26, 32, .72),
+            rgba(27, 22, 26, .34));
 }
 
 
@@ -190,7 +190,7 @@
 
 .lugar-ficha[open] .ficha-toggle {
     transform: rotate(45deg);
-    background: rgba(200, 167, 107, .07);
+    background: rgba(143, 119, 114, .07);
 }
 
 
@@ -237,7 +237,7 @@
 
 .ficha-enlace:hover {
     border-color: var(--gold);
-    background: rgba(200, 167, 107, .06);
+    background: rgba(143, 119, 114, .06);
 }
 
 

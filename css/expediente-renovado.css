@@ -1,0 +1,201 @@
+/* Expedientes: composición editorial inspirada en la portada de VELO.
+   Los datos y las interacciones siguen en js/personaje.js. */
+body[data-galaxy="dossiers"] {
+    background: radial-gradient(ellipse at 75% 4%, #241a20 0, #130f13 38rem);
+    color: #f2eee8;
+}
+
+body[data-galaxy="dossiers"] .expedient-page {
+    width: min(1280px, 88%);
+    max-width: none;
+    margin: 0 auto;
+    padding: 125px 0 80px;
+    overflow: visible;
+}
+
+.dossier-back {
+    color: #d7ad60;
+    font: 600 .75rem/1.5 Arial, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+body[data-galaxy="dossiers"] .dossier-sequence {
+    width: 100%;
+    margin: 1.4rem 0 2rem;
+}
+
+.dossier-hero {
+    display: grid;
+    grid-template-columns: minmax(210px, 350px) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: linear-gradient(120deg, #261921, #1a1519 70%);
+    border: 1px solid rgba(155, 130, 123, .2);
+}
+
+body[data-galaxy="dossiers"] .identity-photo .photo-frame {
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: #130f13;
+}
+
+body[data-galaxy="dossiers"] .photo-frame::before,
+body[data-galaxy="dossiers"] .photo-frame::after { display: none; }
+
+.dossier-kicker {
+    margin: 0 0 .8rem;
+    color: #d7ad60;
+    font: 600 .75rem/1.4 Arial, sans-serif;
+    letter-spacing: .17em;
+}
+
+.dossier-introduction h1 {
+    margin: 0 0 1.2rem;
+    font: 400 clamp(2.4rem, 4vw, 4rem)/1.08 Georgia, serif;
+    letter-spacing: .01em;
+}
+
+.dossier-description {
+    max-width: 62ch;
+    color: #d2cdd2;
+    font: 1rem/1.8 Georgia, serif;
+}
+
+body[data-galaxy="dossiers"] .identity-status {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin-top: 1.4rem;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+.identity-status span, .identity-status strong {
+    font: .8rem/1.5 Arial, sans-serif;
+    color: #d7ad60;
+}
+
+.identity-status strong { color: #e3dfe1; }
+
+.dossier-quicklinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.dossier-quicklinks a {
+    color: #d7ad60;
+    font: 600 .78rem/1.4 Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid #705857;
+    padding-bottom: .35rem;
+}
+
+.dossier-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    margin-top: 3.5rem;
+}
+
+body[data-galaxy="dossiers"] .file-section {
+    margin: 0 0 3.2rem;
+    padding: 0 0 2.8rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid rgba(155, 130, 123, .18);
+}
+
+body[data-galaxy="dossiers"] .sheet-heading {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    border: 0;
+}
+
+body[data-galaxy="dossiers"] .sheet-heading span {
+    color: #d7ad60;
+    font-size: .75rem;
+}
+
+body[data-galaxy="dossiers"] .sheet-heading h2 {
+    color: #f2eee8;
+    font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.2 Georgia, serif;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+body[data-galaxy="dossiers"] .file-text p,
+body[data-galaxy="dossiers"] .relations-file {
+    max-width: 72ch;
+    color: #d2cdd2;
+    font: 1rem/1.8 Georgia, serif;
+}
+
+.story-reader { margin-top: 1.4rem; }
+.story-reader summary {
+    display: inline-block;
+    cursor: pointer;
+    color: #d7ad60;
+    font: 600 .8rem/1.4 Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(155, 130, 123, .55);
+    padding: .85rem 1.1rem;
+    list-style: none;
+}
+.story-reader summary::-webkit-details-marker { display: none; }
+.story-reader summary::after { content: ' +'; }
+.story-reader[open] summary::after { content: ' −'; }
+.story-reader summary:hover, .story-reader summary:focus-visible { background: #2d1622; }
+.story-reader-content {
+    max-height: min(60vh, 38rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-top: 1.2rem;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid rgba(155, 130, 123, .18);
+    background: #1b161b;
+    scrollbar-color: #765e5c #1b161b;
+}
+
+.dossier-sidebar .identity-data,
+.dossier-quote {
+    padding: 1.5rem;
+    background: #1c171c;
+    border: 1px solid rgba(155, 130, 123, .18);
+}
+.dossier-quote { margin-top: 1rem; }
+body[data-galaxy="dossiers"] .dossier-sidebar .sheet-heading h2 { font-size: 1.35rem; }
+body[data-galaxy="dossiers"] .identity-grid { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+body[data-galaxy="dossiers"] .identity-field { padding: 0 0 .75rem; border: 0; border-bottom: 1px solid #ffffff12; background: none; }
+body[data-galaxy="dossiers"] .identity-field span { color: #8b736e; font: .7rem/1.4 Arial, sans-serif; letter-spacing: .1em; }
+body[data-galaxy="dossiers"] .identity-field strong { color: #e3dfe1; font: .9rem/1.5 Arial, sans-serif; }
+body[data-galaxy="dossiers"] .quotes-file blockquote { color: #d7ad60; font: italic 1.15rem/1.6 Georgia, serif; }
+body[data-galaxy="dossiers"] .photo-records { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .8rem; }
+body[data-galaxy="dossiers"] .record-photo { margin: 0; }
+body[data-galaxy="dossiers"] .record-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+body[data-galaxy="dossiers"] .record-photo img:focus-visible, .story-reader-content:focus-visible { outline: 2px solid #d7ad60; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+    body[data-galaxy="dossiers"] .expedient-page { width: 88%; padding-top: 105px; }
+    .dossier-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+    .dossier-hero .identity-photo { width: min(100%, 260px); margin: auto; }
+    .dossier-layout { grid-template-columns: 1fr; gap: 1rem; }
+    .dossier-sidebar { order: -1; }
+    body[data-galaxy="dossiers"] .identity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-reader-content { max-height: 55vh; padding: 1rem; }
+}
+
+/* Distintivo reservado a los personajes de naturaleza superior. */
+.dossier-nature { display: inline-block; margin: .25rem 0 1rem; padding: .35rem .7rem; border: 1px solid rgba(193,170,162,.42); color: var(--gold-light); font: 600 .68rem/1.3 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }

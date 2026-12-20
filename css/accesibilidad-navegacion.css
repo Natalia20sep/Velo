@@ -16,25 +16,25 @@
   align-items: flex-start;
   gap: 18px;
   padding: clamp(20px, 3.5vw, 32px);
-  border: 1px solid rgba(200, 167, 107, .22);
+  border: 1px solid rgba(143, 119, 114, .22);
   border-top: 2px solid var(--gold);
-  background: radial-gradient(ellipse at 20% 0, rgba(120, 101, 185, .17), transparent 55%), linear-gradient(155deg, rgba(16, 19, 35, .9), rgba(7, 8, 12, .9));
+  background: radial-gradient(ellipse at 20% 0, rgba(129, 12, 72, .17), transparent 55%), linear-gradient(155deg, rgba(28, 23, 28, .9), rgba(16, 12, 16, .9));
   overflow: hidden;
   transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
 .mundo-section-row:hover {
   transform: translateY(-5px);
-  border-color: rgba(224, 190, 119, .62);
-  background: linear-gradient(105deg, rgba(200, 167, 107, .1), rgba(10, 12, 17, .92) 48%);
+  border-color: rgba(158, 134, 126, .62);
+  background: linear-gradient(105deg, rgba(143, 119, 114, .1), rgba(19, 15, 19, .92) 48%);
 }
 .mundo-section-number {
   display: grid;
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 1px solid rgba(200, 167, 107, .42);
+  border: 1px solid rgba(143, 119, 114, .42);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(120, 101, 185, .28), rgba(8, 9, 18, .92) 72%);
+  background: radial-gradient(circle, rgba(129, 12, 72, .28), rgba(18, 15, 19, .92) 72%);
   color: var(--gold);
   font: 500 15px/1 "Cinzel", serif;
   letter-spacing: .08em;
@@ -65,10 +65,10 @@
   gap: 12px;
   min-height: 48px;
   padding: 12px 18px !important;
-  border: 1px solid rgba(216, 184, 106, .58) !important;
+  border: 1px solid rgba(149, 125, 119, .58) !important;
   border-radius: 3px;
-  background: rgba(200, 167, 107, .09) !important;
-  color: #f0d99f !important;
+  background: rgba(143, 119, 114, .09) !important;
+  color: #b59c92 !important;
   font-family: "Inter", sans-serif;
   font-size: 14px !important;
   font-weight: 600;
@@ -89,7 +89,7 @@
 .entidad-back:hover {
   transform: translateY(-2px);
   border-color: var(--gold-light) !important;
-  background: rgba(200, 167, 107, .18) !important;
+  background: rgba(143, 119, 114, .18) !important;
   color: #fff0c8 !important;
   box-shadow: 0 7px 20px rgba(0, 0, 0, .3);
 }
@@ -119,25 +119,25 @@
   gap: 20px;
   min-height: 108px !important;
   padding: 20px 24px !important;
-  border: 1px solid rgba(200, 167, 107, .24) !important;
+  border: 1px solid rgba(143, 119, 114, .24) !important;
   border-left: 3px solid var(--gold) !important;
   border-radius: 3px;
-  background: rgba(10, 12, 17, .72);
+  background: rgba(19, 15, 19, .72);
   text-align: left !important;
 }
 .index-entry:nth-child(7) { grid-column: auto !important; min-height: 108px !important; }
-.index-entry:hover { background: rgba(200, 167, 107, .09) !important; border-color: rgba(224, 190, 119, .65) !important; }
+.index-entry:hover { background: rgba(143, 119, 114, .09) !important; border-color: rgba(158, 134, 126, .65) !important; }
 .index-number { width: 42px !important; height: 42px !important; flex: 0 0 42px; margin: 0 !important; font-size: 13px !important; }
 .index-content { align-items: flex-start !important; text-align: left; }
 .index-content strong { font-size: clamp(20px, 2.5vw, 25px) !important; }
 .index-content small { font-size: 12px !important; letter-spacing: .04em !important; text-transform: none !important; }
-.index-entry::after { content: "Abrir sección  →"; margin-left: auto; align-self: center; color: #f0d99f; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.index-entry::after { content: "Abrir sección  →"; margin-left: auto; align-self: center; color: #b59c92; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .index-entry:hover::after { color: #fff0c8; }
 .index-arrow { color: var(--gold-light) !important; opacity: 1 !important; font-size: 17px !important; }
 .universidad-link { color: var(--ink); }
 .universidad-arrow { color: var(--gold-light) !important; font-size: 21px !important; }
 :is(.mundo-access-button, .organizacion-card-link, .ficha-enlace, .archive-access-end a, .back-button, .bastion-back, .entidad-back, .index-entry, .universidad-link):focus-visible {
-  outline: 3px solid #f0d99f;
+  outline: 3px solid #b59c92;
   outline-offset: 4px;
 }
 @media (max-width: 700px) {
@@ -157,7 +157,7 @@
   .mundo-section-row, .mundo-access-button, .organizacion-card-link, .ficha-enlace, .index-entry { transition: none; }
 }
 
-.universidad-link { border-color: rgba(216, 184, 106, .42) !important; }
+.universidad-link { border-color: rgba(149, 125, 119, .42) !important; }
 .universidad-info small { font-size: 11px !important; letter-spacing: .07em !important; }
 .universidad-info em { font-size: 13px !important; }
 .universidad-link:hover { border-color: var(--gold-light) !important; }

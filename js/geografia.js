@@ -17,6 +17,22 @@
     const slug = slugify(title);
     entry.dataset.placeSlug = slug;
     places.set(slug, entry);
+    // Conservamos los enlaces anteriores a las fichas de Hera.
+    if (slug === "habitacion-de-hera") places.set("habitacion-de-hera-orsini", entry);
+    if (slug === "despacho-de-hera") places.set("despacho-de-hera-orsini", entry);
+    // La primera imagen también sirve como portada de la tarjeta.
+    const cover = entry.querySelector('.ficha-contenido img[src]');
+    const summary = entry.querySelector('summary');
+    if (cover && summary) {
+      const thumbnail = document.createElement('img');
+      thumbnail.className = 'lugar-portada';
+      thumbnail.src = cover.getAttribute('src');
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      thumbnail.decoding = 'async';
+      summary.prepend(thumbnail);
+      entry.classList.add('tiene-portada');
+    }
   });
 
   const modal = document.createElement("section");
@@ -127,8 +143,10 @@
     titleNode.textContent = title;
     typeNode.textContent = entry.querySelector(".ficha-tipo")?.textContent.trim() || "Registro de Lunaterra";
     bodyNode.replaceChildren(entry.querySelector(".ficha-contenido")?.cloneNode(true) || document.createElement("div"));
-    activeImages = [...bodyNode.querySelectorAll("img")];
+    activeImages = [...bodyNode.querySelectorAll("img[src]")];
     activeImages.forEach((image, index) => {
+      // Al abrir la ficha, todas sus imágenes deben cargarse aunque el original esté oculto.
+      image.loading = "eager";
       image.tabIndex = 0;
       image.setAttribute("role", "button");
       image.setAttribute("aria-label", `Ampliar imagen ${index + 1} de ${title}`);

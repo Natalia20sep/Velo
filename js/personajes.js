@@ -258,7 +258,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // 9. INICIALIZACIÓN
     // =====================================================
 
-    refreshCharacters();
+    const requestedFilter = normalizeText(new URLSearchParams(location.search).get("afiliacion") || "");
+    const initialButton = filterButtons.find(button => normalizeText(button.dataset.filter || "") === requestedFilter);
+    if (initialButton) initialButton.click();
+    else refreshCharacters();
 
     // Ejecutar la animación solo si está disponible.
     if (typeof animateItems === "function") {

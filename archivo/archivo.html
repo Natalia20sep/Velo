@@ -7,6 +7,9 @@
     <meta name="description" content="Busca informes, mapas, expedientes y otros documentos conservados en el Archivo Central de VELO." />
     <link rel="icon" type="image/png" href="../favicon.png" />
     <link rel="stylesheet" href="../estilos.css" />
+    <link rel="stylesheet" href="../css/archivo-imagenes.css" />
+    <link rel="stylesheet" href="../css/tono-nocturno.css" />
+    <link rel="stylesheet" href="../css/archivo-expedientes.css" />
   </head>
 
   <body data-galaxy="archive">
@@ -61,19 +64,28 @@
              CABECERA
         ====================================================== -->
 
-      <header class="mundo-hero">
-        <div class="mundo-kicker">ARCHIVO CENTRAL</div>
-        <h1>Documentación</h1>
-        <p class="mundo-subtitle">
-          Registro interno de documentos, acontecimientos, individuos,
-          organizaciones y comunicaciones relacionadas con el Velo.
-        </p>
-      </header>
+      <header class="archive-intro"><p class="archive-eyebrow">VELO · ARCHIVO CENTRAL</p><h1>Hay historias que <em>dejan rastro.</em></h1><p>Documentos, objetos y fragmentos conservados de Lunaterra. Cada hallazgo puede llevarte a una nueva pregunta.</p></header>
+      <section class="archive-discover" aria-labelledby="discover-title"><div class="archive-section-heading"><div><p class="archive-eyebrow">Una puerta de entrada</p><h2 id="discover-title">Por dónde empezar</h2></div><p>Tres maneras de acercarte a lo que guarda el archivo.</p></div>
+        <div class="archive-feature-grid">
+          <button type="button" class="archive-feature" data-feature-slot="objeto" disabled><span class="archive-feature-copy"><small>Un objeto</small><strong>Buscando un registro…</strong></span></button>
+          <button type="button" class="archive-feature" data-feature-slot="documento" disabled><span class="archive-feature-copy"><small>Un documento</small><strong>Buscando un registro…</strong></span></button>
+          <button type="button" class="archive-feature" data-feature-slot="sorpresa" disabled><span class="archive-feature-copy"><small>Una sorpresa</small><strong>Buscando un registro…</strong></span></button>
+        </div></section>
+      <section class="archive-explore" aria-labelledby="explore-title"><div class="archive-section-heading"><div><p class="archive-eyebrow">Explora a tu ritmo</p><h2 id="explore-title">¿Qué quieres descubrir?</h2></div><p>Elige una colección para ver sus registros.</p></div><div class="archive-collection-grid">
+        <button type="button" class="archive-collection" data-archive-group="investigaciones"><span>01</span><strong>Informes e investigaciones</strong><small>Informes, expedientes y reportes</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="archive-collection" data-archive-group="objetos"><span>02</span><strong>Objetos y anomalías</strong><small>Piezas y sustancias</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="archive-collection" data-archive-group="mapas"><span>03</span><strong>Mapas y planos</strong><small>Lugares y registros cartográficos</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="archive-collection" data-archive-group="invitaciones"><span>04</span><strong>Invitaciones</strong><small>Encuentros y celebraciones</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="archive-collection" data-archive-group="textos"><span>05</span><strong>Textos</strong><small>Notas y documentos del mundo</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="archive-collection" data-archive-group="enemigos"><span>06</span><strong>Enemigos</strong><small>Entidades y encuentros</small><b aria-hidden="true">↗</b></button>
+      </div></section>
 
       <!-- =====================================================
              CONSULTA
         ====================================================== -->
 
+      <details class="archive-catalog" id="archiveCatalog">
+        <summary><span><small>Consulta a tu manera</small><strong>Consultar todos los registros</strong></span><span class="archive-catalog-arrow" aria-hidden="true">⌄</span></summary>
       <section class="archive-query">
         <div class="archive-search">
           <label for="archiveSearch"> CONSULTA DEL ARCHIVO </label>
@@ -91,111 +103,18 @@
           </div>
         </div>
         <div class="archive-classification">
-          <div class="archive-classification-head">
-            <span>CLASIFICACIÓN</span>
+          <details class="archive-filter-menu" id="archiveFilterMenu">
+            <summary><span>Filtrar por clasificación</span><strong id="archiveFilterLabel">Todos</strong><span class="archive-filter-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="archive-filters" role="group" aria-label="Filtrar archivos por tipo">
+            <button type="button" class="archive-filter active" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" class="archive-filter" data-filter="informe" aria-pressed="false">Informes e investigaciones</button>
+            <button type="button" class="archive-filter" data-filter="objeto" aria-pressed="false">Objetos y anomalías</button>
+            <button type="button" class="archive-filter" data-filter="mapa" aria-pressed="false">Mapas y planos</button>
+            <button type="button" class="archive-filter" data-filter="invitacion" aria-pressed="false">Invitaciones</button>
+            <button type="button" class="archive-filter" data-filter="texto" aria-pressed="false">Textos</button>
+            <button type="button" class="archive-filter" data-filter="enemigo" aria-pressed="false">Enemigos</button>
           </div>
-          <div
-            class="archive-filters"
-            role="group"
-            aria-label="Filtrar archivos por tipo"
-          >
-            <button
-              type="button"
-              class="archive-filter active"
-              data-filter="all"
-              aria-pressed="true"
-            >
-              Todos
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="informe"
-              aria-pressed="false"
-            >
-              Informes
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="autopsia"
-              aria-pressed="false"
-            >
-              Autopsias
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="reporte"
-              aria-pressed="false"
-            >
-              Reportes
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="texto"
-              aria-pressed="false"
-            >
-              Textos
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="carta"
-              aria-pressed="false"
-            >
-              Cartas
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="invitacion"
-              aria-pressed="false"
-            >
-              Invitaciones
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="objeto"
-              aria-pressed="false"
-            >
-              Objetos
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="mapa"
-              aria-pressed="false"
-            >
-              Mapas
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="casa"
-              aria-pressed="false"
-            >
-              Casas
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="instalacion"
-              aria-pressed="false"
-            >
-              Instalaciones
-            </button>
-            <button
-              type="button"
-              class="archive-filter"
-              data-filter="enemigo"
-              aria-pressed="false"
-            >
-              Enemigos
-            </button>
-          </div>
+          </details>
         </div>
       </section>
 
@@ -206,7 +125,8 @@
       <section class="archive-index">
         <div class="archive-index-heading">
           <div>
-            <h2>Registros disponibles</h2>
+            <h2 id="archiveIndexTitle">Todos los registros</h2>
+            <button type="button" class="archive-reset-scope" id="archiveResetScope" hidden>Ver todos los registros</button>
           </div>
           <div class="archive-index-line"></div>
         </div>
@@ -218,8 +138,9 @@
           <span>NO SE ENCUENTRAN MÁS ARCHIVOS</span>
         </div>
       </section>
+      </details>
     </main>
-    <footer class="site-footer"><span class="site-footer-brand">VELO · LUNATERRA</span><p class="site-footer-epigraph">Un objeto aislado también puede ser una pista.</p><a class="site-footer-top" href="#">Volver arriba <span aria-hidden="true">↑</span></a></footer>
+    <footer class="site-footer velo-footer"><a class="velo-footer-brand" href="../index.html">VELO<span>✦</span></a><p>Todo deja rastro, incluso aquello que nunca existió.</p></footer>
 
     <!-- =========================================================
          MODAL DE EXPEDIENTE
@@ -284,6 +205,7 @@
               <h3>Hipótesis</h3>
               <p id="archiveModalHypothesisText"></p>
             </div>
+            <div id="archiveEditorialSections"></div>
             <div
               class="archive-analysis-section"
               id="archiveModalRelatedSection"
@@ -294,7 +216,10 @@
               <div id="archiveModalCharacters"></div>
             </div>
           </section>
-
+          <section class="archive-audio-section" id="archiveAudioSection" hidden>
+            <h3>Grabaciones</h3>
+            <div id="archiveAudioList"></div>
+          </section>
           <div class="archive-document-text" id="archiveDocumentText"></div>
         </div>
 
@@ -359,12 +284,15 @@
           <h2 id="viewerTitle">Registro fotográfico</h2>
 
           <p id="viewerDescription"></p>
+          <a id="viewerFullImage" class="archive-full-image" href="#" target="_blank" rel="noopener">Abrir imagen completa</a>
         </div>
       </div>
     </div>
 
     <script src="../js/core.js"></script>
+    <script src="../personajes/relaciones/datos.js"></script>
     <script src="datos.js"></script>
+    <script src="actualizacion.js"></script>
     <script src="../js/archivo.js"></script>
     <script src="../js/efectos.js"></script>
   </body>

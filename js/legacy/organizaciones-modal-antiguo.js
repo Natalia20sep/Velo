@@ -39,7 +39,7 @@ const organizaciones = {
             },
             {
                 titulo: "Prisión de máxima seguridad",
-                contenido: "Bastión dispone de una prisión de máxima seguridad. Entre los individuos recluidos se encuentran Lucifer (Alara), Yareth y el Camello. Los motivos de sus encarcelamientos todavía no están completamente esclarecidos. En el caso del Camello, existe la posibilidad de que esté relacionado con Origen."
+                contenido: "Bastión dispone de una prisión de máxima seguridad. Entre los individuos recluidos se encuentran Lucifer (Alara), Jarez y el Camello. Los motivos de sus encarcelamientos todavía no están completamente esclarecidos. En el caso del Camello, existe la posibilidad de que esté relacionado con Origen."
             },
             {
                 titulo: "Acceso",

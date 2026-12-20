@@ -1,0 +1,14 @@
+/* Imágenes ampliables de VELO. */
+#contenido-relato img[src], #personalAlbum img[src] { cursor: zoom-in; }
+#contenido-relato img[role="button"]:focus-visible, #personalAlbum img[role="button"]:focus-visible { outline: 2px solid #efd18b; outline-offset: 4px; }
+.velo-image-viewer { box-sizing: border-box; position: fixed; inset: 0; width: min(96vw, 1500px); max-width: none; max-height: 96vh; padding: 1.2rem; border: 1px solid rgba(215,173,96,.4); background: #17101b; color: #f2eee8; }
+.velo-image-viewer::backdrop { background: rgba(5, 3, 10, .88); }
+.velo-image-panel { position: relative; }
+.velo-image-close { display: block; margin: 0 0 .7rem auto; }
+.velo-image-stage { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .75rem; }
+.velo-image-full { display: block; width: 100%; max-height: calc(96vh - 8rem); object-fit: contain; }
+.velo-image-viewer button { min-width: 2.5rem; min-height: 2.5rem; color: #efd18b; background: #3c1735; border: 1px solid rgba(215,173,96,.55); font: 1.5rem/1 Georgia,serif; cursor: pointer; }
+.velo-image-viewer button:hover, .velo-image-viewer button:focus-visible { background: #57234f; outline-offset: 3px; }
+.velo-image-caption { margin: .8rem 0 0; color: #dbc9be; font: .9rem/1.4 Georgia,serif; text-align: center; }
+.velo-image-viewer button[hidden] { visibility: hidden; }
+@media (max-width: 600px) { .velo-image-viewer { padding: .6rem; } .velo-image-stage { gap: .25rem; } }

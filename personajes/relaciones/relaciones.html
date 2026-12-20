@@ -6,8 +6,9 @@
     <title>Relaciones | VELO</title>
     <link rel="icon" type="image/png" href="../../favicon.png" />
     <link rel="stylesheet" href="../../estilos.css" />
-    <link rel="stylesheet" href="../../css/relaciones.css" />
+    <link rel="stylesheet" href="../../css/vinculos.css" />
     <meta name="description" content="Explora las personas, alianzas, conflictos y vínculos que conectan las historias de Lunaterra." />
+    <link rel="stylesheet" href="../../css/tono-nocturno.css" />
   </head>
   <body data-galaxy="relations">
     <nav>
@@ -56,227 +57,26 @@
         </div>
       </div>
     </nav>
-    <main class="relations-page">
-      <header class="relations-header">
-        <div class="relations-intro-copy">
-          <span class="relations-kicker">Personajes · Lunaterra</span>
-          <h1>Relaciones</h1>
-          <p>
-            Familia, lealtades, alianzas y conflictos: explora los vínculos que
-            conectan sus historias.
-          </p>
-        </div>
-        <div class="relations-stats" aria-label="Resumen del registro">
-          <span><strong id="stat-people">—</strong> personas</span>
-          <span><strong id="stat-links">—</strong> vínculos</span>
-          <span><strong id="stat-events">—</strong> sucesos</span>
-        </div>
+    <main class="bonds-page">
+      <header class="bonds-header">
+        <p class="bonds-kicker">Personajes · Lunaterra</p>
+        <h1>Las historias que <em>nos unen.</em></h1>
+        <p>Cada persona deja una huella en las demás. Elige un nombre y descubre las relaciones que atraviesan su historia.</p>
       </header>
-
-      <section
-        class="relations-workspace"
-        aria-label="Explorador de relaciones"
-      >
-        <div class="relations-search-row">
-          <label class="relations-search">
-            <span aria-hidden="true">⌕</span>
-            <input
-              id="relations-search"
-              type="search"
-              placeholder="Busca un personaje o un vínculo…"
-              autocomplete="off"
-            />
-          </label>
-          <button class="relations-reset" id="reset-filters" type="button">
-            Restablecer
-          </button>
-        </div>
-
-        <div class="relations-control-row">
-          <span class="relations-views-label">Explorar por</span>
-          <div class="relations-views" role="tablist" aria-label="Explorar por">
-            <button
-              class="relations-view is-active"
-              id="view-graph"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-view="graph"
-            >
-              Red
-            </button>
-            <button
-              class="relations-view"
-              id="view-people"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-view="people"
-            >
-              Personajes
-            </button>
-            <button
-              class="relations-view"
-              id="view-links"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-view="links"
-            >
-              Vínculos
-            </button>
-          </div>
-          <details class="relations-filters">
-            <summary>Filtrar <span class="active-filter-count" id="active-filter-count">0</span><span aria-hidden="true">＋</span></summary>
-            <div class="relations-filter-options">
-              <label
-                >Tipo de vínculo
-                <select id="filter-category">
-                  <option value="">Todas las categorías</option>
-                  <option>Familia</option>
-                  <option>Personal</option>
-                  <option>Profesional</option>
-                  <option>Estratégica</option>
-                  <option>Conflicto</option>
-                </select>
-              </label>
-              <label
-                >Estado
-                <select id="filter-state">
-                  <option value="">Cualquier estado</option>
-                  <option value="sin-cierre">Sin cierre registrado</option>
-                  <option value="historico">Histórico</option>
-                  <option value="desarrollo">En desarrollo</option>
-                  <option value="incompleto">Incompleto</option>
-                  <option value="superado">Superado</option>
-                  <option value="actual">Actual</option>
-                  <option value="mixto">Estado mixto</option>
-                </select>
-              </label>
-              <label class="relations-check"
-                ><input id="filter-deceased" type="checkbox" checked /> Incluir
-                personas fallecidas</label
-              >
-            </div>
-          </details>
-        </div>
-        <p class="relations-guidance">Empieza por un nombre, una categoría o un vínculo. Puedes explorar el mapa, consultar la lista de personajes o seguir cada relación por separado.</p>
-        <div class="relations-feedback" aria-live="polite">
-          <span class="relations-result-count" id="result-count"></span>
-          <span class="relations-selection-status" id="selection-status" hidden></span>
-          <button class="clear-selection" id="clear-selection" type="button" hidden>Quitar selección</button>
-        </div>
-
-        <div class="relations-layout">
-          <section class="relations-explorer" aria-label="Resultados">
-            <div
-              class="relations-view-panel is-visible"
-              id="panel-graph"
-              role="tabpanel"
-              aria-labelledby="view-graph"
-            >
-              <div class="graph-heading">
-                <div>
-                  <span>MAPA DE VÍNCULOS</span>
-                  <p>Selecciona un personaje para seguir sus conexiones.</p>
-                </div>
-                <div class="graph-controls" aria-label="Controles del mapa">
-                  <button type="button" id="zoom-out" aria-label="Alejar">
-                    −</button
-                  ><button type="button" id="zoom-in" aria-label="Acercar">
-                    +</button
-                  ><button
-                    type="button"
-                    id="zoom-fit"
-                    aria-label="Ajustar mapa"
-                  >
-                    Ajustar
-                  </button>
-                </div>
-              </div>
-              <div
-                class="graph-canvas"
-                id="graph-canvas"
-                tabindex="0"
-                aria-label="Red interactiva de personajes"
-              >
-                <svg
-                  id="relations-graph"
-                  viewBox="0 0 1200 760"
-                  role="img"
-                  aria-label="Mapa de personajes y vínculos"
-                ></svg>
-                <p class="graph-empty" id="graph-empty" hidden>
-                  No hay conexiones que coincidan. Prueba a cambiar la búsqueda o los filtros.
-                </p>
-              </div>
-              <div class="relations-legend" aria-label="Leyenda de categorías">
-                <span data-category="Familia">Familia</span
-                ><span data-category="Personal">Personal</span
-                ><span data-category="Profesional">Profesional</span
-                ><span data-category="Estratégica">Estratégica</span
-                ><span data-category="Conflicto">Conflicto</span>
-              </div>
-              <p class="graph-hint">
-                En pantallas táctiles, arrastra para desplazarte y usa los
-                controles para acercar o alejar.
-              </p>
-            </div>
-            <div
-              class="relations-view-panel"
-              id="panel-people"
-              role="tabpanel"
-              aria-labelledby="view-people"
-              hidden
-            >
-              <div class="directory-heading">
-                <h2>Personajes</h2>
-                <p>Abre un nombre para consultar sus vínculos.</p>
-              </div>
-              <div class="people-results" id="people-results"></div>
-            </div>
-            <div
-              class="relations-view-panel"
-              id="panel-links"
-              role="tabpanel"
-              aria-labelledby="view-links"
-              hidden
-            >
-              <div class="directory-heading">
-                <h2>Vínculos</h2>
-                <p>
-                  Cada pareja aparece una sola vez; sus distintos tipos se
-                  reúnen en una misma entrada.
-                </p>
-              </div>
-              <div class="link-results" id="link-results"></div>
-            </div>
-          </section>
-
-          <aside
-            class="relations-detail"
-            id="relations-detail"
-            role="dialog"
-            aria-label="Detalle del personaje o vínculo seleccionado"
-            aria-live="polite"
-          >
-            <div class="detail-empty" id="detail-empty">
-              <span class="detail-mark" aria-hidden="true">✦</span>
-              <h2>Elige un nombre</h2>
-              <p>
-                Selecciona a alguien en la red o en la lista para consultar sus
-                vínculos y los acontecimientos asociados.
-              </p>
-            </div>
-            <div id="detail-content" hidden></div>
-          </aside>
-        </div>
-      </section>
+      <div class="bonds-layout">
+        <aside class="bonds-directory" aria-labelledby="bonds-directory-title">
+          <div class="bonds-directory-heading"><div><p class="bonds-kicker">Elige un nombre</p><h2 id="bonds-directory-title">Personajes</h2></div><span id="people-count"></span></div>
+          <label class="bonds-search"><span class="sr-only">Buscar personaje</span><span class="bonds-search-icon" aria-hidden="true">⌕</span><input id="people-search" type="search" placeholder="Buscar personaje…" autocomplete="off"></label>
+          <div class="bonds-people" id="bonds-people" aria-label="Personajes disponibles"></div>
+          <p class="bonds-empty" id="people-empty" hidden>No hay personajes con ese nombre.</p>
+        </aside>
+        <section class="bonds-detail" aria-label="Relaciones del personaje seleccionado" id="bonds-detail" tabindex="-1"></section>
+      </div>
     </main>
-    <footer class="site-footer"><span class="site-footer-brand">VELO · LUNATERRA</span><p class="site-footer-epigraph">Un vínculo puede transformar el sentido de toda una historia.</p><a class="site-footer-top" href="#">Volver arriba <span aria-hidden="true">↑</span></a></footer>
+    <footer class="site-footer velo-footer"><a class="velo-footer-brand" href="../../index.html">VELO<span>✦</span></a><p>Todo deja rastro, incluso aquello que nunca existió.</p></footer>
     <script src="../../js/core.js"></script>
     <script src="../../js/efectos.js"></script>
     <script src="datos.js"></script>
-    <script src="relaciones.js"></script>
+    <script src="vinculos.js"></script>
   </body>
 </html>

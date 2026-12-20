@@ -26,7 +26,11 @@
         const data = getData();
         const val = data[key];
         if (val === undefined || val === null || String(val).trim() === "") return fallback;
-        return Array.isArray(val) ? val.join(" · ") : String(val);
+        let text = Array.isArray(val) ? val.join(" · ") : String(val).trim();
+        if (key === "familia") text = text.replace(/([^;:]+):\s*(Padre|Madre)(?=\s*[;.]|\s*$)/gi, (_, name, role) => `${role}: ${name.trim()}`);
+        if (key === "prodigio" && /^(?:no[\s-]*prod[ií]g(?:i)?o|no pertenece)[.\s]*$/i.test(text)) return "No prodigio";
+        if (["departamento", "linaje", "cargo"].includes(key) && /^no (?:pertenece|presenta|tiene)[.\s]*$/i.test(text)) return "No pertenece";
+        return text;
     }
 
     function set(id, key, fallback = "Desconocido") {
@@ -52,7 +56,6 @@
         if (!grid) return;
 
         const fields = [
-            ["NOMBRE", "nombre"],
             ["ALIAS", "alias"],
             ["EDAD", "edad"],
             ["LUGAR DE NACIMIENTO", "lugarDeNacimiento"],
@@ -66,32 +69,60 @@
             ["OCUPACIÓN", "trabajo"]
         ];
 
+        const more = document.getElementById("additionalData");
+        const featured = new Set(["alias", "linaje", "poder", "afiliacion"]);
+        fields.splice(1, 0, ["AFILIACIÓN", "afiliacion"]);
         fields.forEach(([label, key]) => {
-            grid.appendChild(createField(label, key));
+            (featured.has(key) ? grid : more).appendChild(createField(label, key));
         });
     }
 
     function renderRelations() {
         const container = document.getElementById("relations");
         if (!container) return;
-
-        const relations = getData().relaciones;
-
-        if (!relations || String(relations).trim() === "") {
-            container.innerHTML = '<span class="file-unknown">No constan relaciones registradas.</span>';
-            return;
-        }
-
-        if (Array.isArray(relations)) {
-            relations.forEach(relation => {
-                const item = document.createElement("div");
+        const raw = getData().relaciones;
+        const text = Array.isArray(raw) ? raw.join("; ") : String(raw || "");
+        const people = window.VELO_RELATIONS_DATA?.people || [];
+        const links = (window.VELO_RELATIONS_DATA?.relationships || []).filter(link => link.a === personajeId || link.b === personajeId);
+        const normalize = value => String(value || "").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        const present = new Set();
+        if (text.trim() && !/^desconocid[oa]s?[.\s]*$/i.test(text.trim())) {
+            const parts = text.split(/;\s*|\.\s+(?=[A-ZÁÉÍÓÚÑ][^:.;\n]{0,60}:\s*)/u).map(part => part.trim()).filter(Boolean);
+            parts.forEach(part => {
+                const item = document.createElement("p");
                 item.className = "relation-entry";
-                item.textContent = relation;
-                container.appendChild(item);
+                const match = part.match(/^([^:]+):\s*([\s\S]*)$/);
+                if (!match) { item.textContent = part; container.append(item); return; }
+                const name = match[1].trim();
+                const person = people.find(candidate => [candidate.name, candidate.alias, candidate.id, candidate.name.split(" ")[0]].filter(Boolean).some(value => normalize(value) === normalize(name)));
+                if (person) {
+                    present.add(person.id);
+                    const link = document.createElement("a");
+                    link.href = "expediente.html?personaje=" + encodeURIComponent(person.id);
+                    link.textContent = name.split(/\s+/)[0];
+                    item.append(link, document.createTextNode(": " + (match[2].trim() || "Pendiente")));
+                } else item.textContent = name.split(/\s+/)[0] + ": " + (match[2].trim() || "Pendiente");
+                container.append(item);
             });
-        } else {
-            container.textContent = String(relations);
         }
+        // Completar con el registro común sin sobrescribir los detalles de cada expediente.
+        links.forEach(relation => {
+            const otherId = relation.a === personajeId ? relation.b : relation.a;
+            const person = people.find(candidate => candidate.id === otherId);
+            if (!person || present.has(otherId)) return;
+            const item = document.createElement("p");
+            item.className = "relation-entry";
+            const link = document.createElement("a");
+            link.href = "expediente.html?personaje=" + encodeURIComponent(person.id);
+            link.textContent = person.alias === "Hera" ? "Hera" : person.alias === "Nyx" ? "Nyx" : person.name.split(/\s+/)[0];
+            item.append(link, document.createTextNode(": " + (relation.type || "Pendiente")));
+            container.append(item);
+            present.add(otherId);
+        });
+        const relationCount = container.querySelectorAll(".relation-entry").length;
+        container.style.setProperty("--relation-rows-two", Math.ceil(relationCount / 2));
+        container.style.setProperty("--relation-rows-three", Math.ceil(relationCount / 3));
+        if (!container.childNodes.length) container.innerHTML = '<span class="file-unknown">No constan relaciones registradas.</span>';
     }
 
     function renderQuotes() {
@@ -118,116 +149,63 @@
         const container = document.getElementById("history");
         if (!container) return;
 
+        const addStoryButton = () => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "story-reading-button";
+            button.textContent = "Relato";
+            button.addEventListener("click", () => {
+                window.location.href = "../../relatos/documento.html?personaje=" + encodeURIComponent(personajeId);
+            });
+            container.appendChild(button);
+        };
+
         const history = getData().historia;
 
-        if (!history) {
-            container.innerHTML = '<span class="file-unknown">No constan antecedentes registrados.</span>';
+        if (!history || /^\s*(?:desconocid[oa]|sin información)[.\s]*$/i.test(String(history))) {
+            const message = document.createElement("p");
+            message.textContent = `No se conoce información sobre la historia de ${value("nombre", "este personaje")}.`;
+            container.appendChild(message);
+            addStoryButton();
             return;
         }
 
-        const paragraphs = String(history).split(/\n\s*\n/);
-
-        const preview = document.createElement("p");
-        preview.textContent = paragraphs[0];
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "history-open";
-
-        const icon = document.createElement("span");
-        icon.className = "history-icon";
-        icon.textContent = "01";
-
-        const info = document.createElement("span");
-        info.className = "history-info";
-
-        const title = document.createElement("strong");
-        title.textContent = "HISTORIA";
-
-        const subtitle = document.createElement("small");
-        subtitle.textContent = "Consultar registro histórico completo";
-
-        info.append(title, subtitle);
-
-        const arrow = document.createElement("span");
-        arrow.className = "history-arrow";
-        arrow.textContent = "→";
-
-        button.append(icon, info, arrow);
-        button.addEventListener("click", openHistory);
-
-        container.append(preview, button);
-    }
-
-    function openHistory() {
-        const data = getData();
-        if (!data.historia) return;
-
-        let modal = document.getElementById("historyModal");
-
-        if (!modal) {
-            modal = document.createElement("div");
-            modal.id = "historyModal";
-            modal.className = "history-modal";
-
-            modal.innerHTML = `
-                <div class="history-modal-backdrop"></div>
-                <div class="history-modal-window" role="dialog" aria-modal="true">
-                    <button type="button" class="history-modal-close" aria-label="Cerrar historia">×</button>
-                    <header class="history-modal-header">
-                        <div>
-                            <span>VELO · ARCHIVO CENTRAL</span>
-                            <strong>ANTECEDENTES DEL INDIVIDUO</strong>
-                        </div>
-                        <div class="history-modal-classification">
-                            <span>CLASIFICACIÓN</span>
-                            <strong>RESERVADO</strong>
-                        </div>
-                    </header>
-                    <div class="history-modal-body">
-                        <div class="history-modal-label">HISTORIA REGISTRADA</div>
-                        <div class="history-modal-text" id="historyModalText"></div>
-                    </div>
-                    <footer class="history-modal-footer">
-                        <span>VELO · REGISTRO HISTÓRICO</span>
-                        <button type="button" class="history-modal-close-button">CERRAR HISTORIA</button>
-                    </footer>
-                </div>
-            `;
-
-            document.body.appendChild(modal);
-
-            const close = () => {
-                modal.classList.remove("is-open");
-                document.body.classList.remove("modal-open");
-            };
-
-            modal.querySelector(".history-modal-close").addEventListener("click", close);
-            modal.querySelector(".history-modal-close-button").addEventListener("click", close);
-            modal.querySelector(".history-modal-backdrop").addEventListener("click", close);
-        }
-
-        const text = modal.querySelector("#historyModalText");
-        text.innerHTML = "";
-
-        String(data.historia).split(/\n\s*\n/).forEach(paragraph => {
+        const paragraphs = String(history).split(/\n\s*\n/).filter(Boolean);
+        const longStory = String(history).length > 1600 || paragraphs.length > 6;
+        const previewCount = longStory ? Math.min(2, paragraphs.length - 1) : paragraphs.length;
+        const addParagraph = (parent, paragraph) => {
             const p = document.createElement("p");
             p.textContent = paragraph;
-            text.appendChild(p);
-        });
-
-        modal.classList.add("is-open");
-        document.body.classList.add("modal-open");
+            parent.appendChild(p);
+        };
+        paragraphs.slice(0, previewCount).forEach(paragraph => addParagraph(container, paragraph));
+        if (longStory) {
+            const details = document.createElement("details");
+            details.className = "story-reader";
+            const summary = document.createElement("summary");
+            summary.textContent = "Continuar leyendo la historia";
+            const text = document.createElement("div");
+            text.className = "story-reader-content";
+            text.tabIndex = 0;
+            text.setAttribute("role", "region");
+            text.setAttribute("aria-label", "Continuación de la historia");
+            paragraphs.slice(previewCount).forEach(paragraph => addParagraph(text, paragraph));
+            details.append(summary, text);
+            container.appendChild(details);
+        }
+        addStoryButton();
     }
 
     function renderGallery() {
         const container = document.getElementById("personalAlbum");
         if (!container) return;
 
-        const gallery = Array.isArray(getData().galeria) ? getData().galeria : [];
+        // El retrato principal y hasta cuatro fotos suman un máximo de cinco.
+        const gallery = Array.isArray(getData().galeria) ? getData().galeria.slice(0, 4) : [];
 
         if (!gallery.length) {
-            container.innerHTML = '<span class="file-unknown">No existe material visual adicional asociado.</span>';
+            container.closest(".visual-records").hidden = true;
+            document.querySelector('.dossier-quicklinks a[href="#material-visual"]')?.remove();
             return;
         }
 
@@ -238,74 +216,43 @@
             const img = document.createElement("img");
             img.src = `./${personajeId}/${src}`;
             img.alt = `${getData().nombre || "Individuo"} · registro visual ${index + 1}`;
+            img.loading = "lazy";
+            img.decoding = "async";
+            img.tabIndex = 0;
+            img.setAttribute("role", "button");
+            img.setAttribute("aria-label", `Ampliar imagen de ${getData().nombre || "este personaje"}, ${index + 1}`);
 
             const caption = document.createElement("figcaption");
             caption.textContent = `REGISTRO VISUAL ${String(index + 1).padStart(2, "0")}`;
 
-            img.addEventListener("click", () => openImage(img.src, index));
-            img.addEventListener("error", () => figure.remove(), { once: true });
+
+            img.addEventListener("error", () => {
+                figure.remove();
+                if (!container.childElementCount) {
+                    container.closest(".visual-records").hidden = true;
+                    document.querySelector('.dossier-quicklinks a[href="#material-visual"]')?.remove();
+                }
+            }, { once: true });
 
             figure.append(img, caption);
             container.appendChild(figure);
         });
     }
 
-    function openImage(src, index) {
-        let modal = document.getElementById("imageModal");
-
-        if (!modal) {
-            modal = document.createElement("div");
-            modal.id = "imageModal";
-            modal.className = "image-modal";
-
-            modal.innerHTML = `
-                <div class="image-modal-backdrop"></div>
-                <div class="image-modal-window" role="dialog" aria-modal="true">
-                    <button type="button" class="image-modal-close" aria-label="Cerrar imagen">×</button>
-                    <header class="image-modal-header">
-                        <span>VELO · ARCHIVO CENTRAL</span>
-                        <strong id="imageModalTitle">REGISTRO VISUAL</strong>
-                    </header>
-                    <div class="image-modal-body">
-                        <img id="imageModalImage" src="" alt="">
-                    </div>
-                    <footer class="image-modal-footer">
-                        <span id="imageModalNumber">REGISTRO VISUAL 01</span>
-                        <button type="button" class="image-modal-close-button">CERRAR</button>
-                    </footer>
-                </div>
-            `;
-
-            document.body.appendChild(modal);
-
-            const close = () => {
-                modal.classList.remove("is-open");
-                document.body.classList.remove("modal-open");
-            };
-
-            modal.querySelector(".image-modal-close").addEventListener("click", close);
-            modal.querySelector(".image-modal-close-button").addEventListener("click", close);
-            modal.querySelector(".image-modal-backdrop").addEventListener("click", close);
-        }
-
-        const data = getData();
-        const image = modal.querySelector("#imageModalImage");
-
-        image.src = src;
-        image.alt = `${data.nombre || "Individuo"} · registro visual ${index + 1}`;
-
-        modal.querySelector("#imageModalTitle").textContent = data.nombre || "REGISTRO VISUAL";
-        modal.querySelector("#imageModalNumber").textContent = `REGISTRO VISUAL ${String(index + 1).padStart(2, "0")}`;
-
-        modal.classList.add("is-open");
-        document.body.classList.add("modal-open");
-    }
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        const closeButton = document.querySelector(".document-modal.is-open .document-modal-close");
+        closeButton?.click();
+    });
 
     function renderDocuments() {
         const container = document.getElementById("characterDocuments");
         if (!container) return;
 
-        const documents = Array.isArray(getData().documentos) ? getData().documentos : [];
+        // Las plantillas vacías no representan documentos reales.
+        const documents = (Array.isArray(getData().documentos) ? getData().documentos : [])
+            .filter(doc => doc && [doc.nombre, doc.tipo, doc.fecha, doc.descripcion, doc.contenido]
+                .some(field => String(field || "").trim()));
 
         if (!documents.length) {
             container.innerHTML = '<span class="file-unknown">No consta documentación adicional asociada a este expediente.</span>';
@@ -371,7 +318,7 @@
             "reah": { label: "REAH", href: "../../organizaciones/reah/reah.html" }
         };
         const affiliation = String(data.afiliacion || "").toLocaleLowerCase("es");
-        const organization = Object.entries(organizationLinks).find(([key]) => affiliation.includes(key))?.[1];
+        const organizations = Object.entries(organizationLinks).filter(([key]) => affiliation.includes(key)).map(([, organization]) => organization);
         const makeCard = (label, title, text) => {
             const card = document.createElement("article");
             card.className = "connection-card";
@@ -382,10 +329,32 @@
             return card;
         };
 
-        if (organization) {
+        organizations.forEach((organization) => {
             const card = makeCard("AFILIACIÓN", organization.label, "Consultar registro de la organización vinculada.");
             const link = document.createElement("a");
             link.href = organization.href; link.className = "connection-action"; link.textContent = "Abrir organización →";
+            card.append(link); grid.append(card);
+        });
+        const places = {
+            syra: ["Residencia de Syra", "residencia-de-syra"],
+            elias: ["Residencia de Elías", "residencia-de-elias"],
+            garret: ["Residencia de Garret", "residencia-de-garret"],
+            hera: ["Residencia de Hera", "residencia-de-hera"],
+            kael: ["Residencia de Kael", "residencia-de-kael"],
+            vera: ["Residencia de Vera", "residencia-de-vera"],
+            darian: ["Residencia de Darian", "residencia-de-darian"],
+            amara: ["Residencia de Amara", "residencia-de-amara"],
+            elara: ["Residencia de Elara", "residencia-de-elara"],
+            selene: ["Casa de los Valmont", "casa-de-los-valmont"],
+            rosaline: ["Casa de los Valmont", "casa-de-los-valmont"]
+        };
+        if (places[personajeId]) {
+            const [label, slug] = places[personajeId];
+            const card = makeCard("LUGAR", label, "Un lugar relacionado con su historia en Lunaterra.");
+            const link = document.createElement("a");
+            link.href = `../../mundo/geografia/geografia.html?lugar=${encodeURIComponent(slug)}`;
+            link.className = "connection-action";
+            link.textContent = "Conocer el lugar";
             card.append(link); grid.append(card);
         }
         if (links.length) {
@@ -393,7 +362,7 @@
             const list = document.createElement("div"); list.className = "connection-links";
             links.forEach((link) => {
                 const id = link.a === personajeId ? link.b : link.a;
-                const person = people[id];
+                const person = Array.isArray(people) ? people.find(item => item.id === id) : people[id];
                 if (!person) return;
                 const anchor = document.createElement("a");
                 anchor.href = `./expediente.html?personaje=${encodeURIComponent(id)}`;
@@ -401,7 +370,7 @@
                 anchor.title = link.type || "Vínculo registrado";
                 list.append(anchor);
             });
-            const all = document.createElement("a"); all.href = "../relaciones/relaciones.html"; all.className = "connection-action"; all.textContent = "Ver red de relaciones →";
+            const all = document.createElement("a"); all.href = `../relaciones/relaciones.html?personaje=${encodeURIComponent(personajeId)}`; all.className = "connection-action"; all.textContent = "Ver red de relaciones →";
             card.append(list, all); grid.append(card);
         }
         if (records.length) {
@@ -411,11 +380,7 @@
             const all = document.createElement("a"); all.href = `../../archivo/archivo.html?q=${encodeURIComponent(data.nombre || personajeId)}`; all.className = "connection-action"; all.textContent = "Buscar en el Archivo Central →";
             card.append(list, all); grid.append(card);
         }
-        if (!grid.childElementCount) {
-            const card = makeCard("ACCESO PARCIAL", "Rastros aún incompletos", "No constan cruces digitales suficientes. El expediente puede contener información no indexada.");
-            const link = document.createElement("a"); link.href = "../../archivo/archivo.html"; link.className = "connection-action"; link.textContent = "Explorar Archivo Central →";
-            card.append(link); grid.append(card);
-        }
+        if (!grid.childElementCount) section.hidden = true;
     }
 
     function openDocument(doc, index) {
@@ -494,10 +459,7 @@
             String(val).trim() !== ""
         );
 
-        if (!extras.length) {
-            container.remove();
-            return;
-        }
+        if (!extras.length) return;
 
         extras.forEach(([key, val]) => {
             const field = document.createElement("div");
@@ -522,19 +484,28 @@
             return;
         }
 
+        document.title = `${data.nombre || "Personaje"} | VELO`;
+
         set("recordNumber", "expediente", "REGISTRO");
         set("characterName", "nombre", "Registro desconocido");
+        const nature = getData().naturaleza;
+        const name = document.getElementById("characterName");
+        if (nature && name) {
+            const badge = document.createElement("p");
+            badge.className = "dossier-nature";
+            badge.textContent = nature;
+            name.insertAdjacentElement("afterend", badge);
+        }
         set("status", "estado");
         renderDossierSequence();
 
         const photo = document.getElementById("characterPhoto");
 
         if (photo) {
-            if (data.foto) {
-                photo.src = `./${personajeId}/${data.foto}`;
-            } else if (Array.isArray(data.galeria) && data.galeria.length) {
-                photo.src = `./${personajeId}/${data.galeria[0]}`;
-            }
+            // Algunos expedientes usan un nombre distinto para su retrato.
+            const aliasRetrato = { eiden: "eliden", nyx: "nhara" };
+            const nombreRetrato = aliasRetrato[personajeId] || personajeId;
+            photo.src = personajeId === "jonathan" ? "../../imagenes/retratos-ligeros/pendiente.svg" : `../../imagenes/retratos-ligeros/foto_perfil_${nombreRetrato}${["angel", "darian", "eleanor", "lyora", "nyx", "velaria"].includes(personajeId) ? "-rework" : ""}.jpg`;
 
             photo.alt = data.nombre || "Individuo registrado";
 
@@ -555,26 +526,239 @@
         renderQuotes();
         renderHistory();
         renderGallery();
-        renderDocuments();
         renderConnections();
         renderAdditionalData();
     }
 
     function renderDossierSequence() {
         const order = [
-            ["adramalick", "Adramalick"], ["alara", "Alara"], ["amara", "Amara"],
-            ["angel", "Ángel"], ["aster", "Aster"], ["bella", "Bella Duvall"],
-            ["conchi", "Conchi"], ["concho", "Concho"], ["darian", "Darian"],
-            ["eiden", "Eiden"], ["elara", "Elara Vael"], ["eleanor", "Eleanor Eynard"],
-            ["elias", "Elías Rivas"], ["erys", "Erys Salazar"], ["garret", "Garret Cross"],
-            ["gideon", "Gideon"], ["hera", "Hera Orsini"], ["jassper", "Jassper"],
-            ["kael", "Kael Vael"], ["kassian", "Kassian Vorler"], ["livya", "Livya Vesper"],
-            ["lysara", "Lysara Voss"], ["natasha", "Natasha"], ["nyx", "Nhara"],
-            ["nyra", "Nyra Cast"], ["riccardo", "Riccardo"], ["rosaline", "Rosaline Valmont"],
-            ["selene", "Selene Valmont"], ["simone", "Simone Deames"], ["soben", "Soben"],
-            ["sylas", "Sylas Cross"], ["syra", "Syra Vael"], ["vera", "Vera Tyrrel"],
-            ["yareth", "Yareth"], ["zarek", "Zarek Vael"]
-        ];
+          [
+                    "adorian",
+                    "Adorian Valmont"
+          ],
+          [
+                    "adramalick",
+                    "Adramalick"
+          ],
+          [
+                    "alara",
+                    "Alara de la Fuente"
+          ],
+          [
+                    "alessandro",
+                    "Alessandro Orsini"
+          ],
+          [
+                    "amara",
+                    "Amara de la Fuente"
+          ],
+          [
+                    "amarok",
+                    "Amarok"
+          ],
+          [
+                    "anabella",
+                    "Anabella Valmont"
+          ],
+          [
+                    "angel",
+                    "Ángel"
+          ],
+          [
+                    "aster",
+                    "Aster"
+          ],
+          [
+                    "bella",
+                    "Bella Duvall"
+          ],
+          [
+                    "bianca",
+                    "Bianca Orsini"
+          ],
+          [
+                    "camile",
+                    "Camille Valmont"
+          ],
+          [
+                    "carmilla",
+                    "Carmilla Von Richter"
+          ],
+          [
+                    "cassian",
+                    "Cassian Valmont"
+          ],
+          [
+                    "charles",
+                    "Charles"
+          ],
+          [
+                    "cire",
+                    "Cire"
+          ],
+          [
+                    "conchi",
+                    "Conchi"
+          ],
+          [
+                    "concho",
+                    "Concho"
+          ],
+          [
+                    "darian",
+                    "Darian"
+          ],
+          [
+                    "eiden",
+                    "Eiden"
+          ],
+          [
+                    "elara",
+                    "Elara Vael"
+          ],
+          [
+                    "eleanor",
+                    "Eleanor Eynard"
+          ],
+          [
+                    "hera",
+                    "Eliana"
+          ],
+          [
+                    "elias",
+                    "Elías Rivas"
+          ],
+          [
+                    "erebo",
+                    "Erebo"
+          ],
+          [
+                    "erys",
+                    "Erys Salazar"
+          ],
+          [
+                    "finalys",
+                    "Finalish"
+          ],
+          [
+                    "garret",
+                    "Garret Cross"
+          ],
+          [
+                    "gideon",
+                    "Gideon Hammer"
+          ],
+          [
+                    "izel",
+                    "Izel"
+          ],
+          [
+                    "jassper",
+                    "Jassper"
+          ],
+          [
+                    "kael",
+                    "Kael Vael"
+          ],
+          [
+                    "kassian",
+                    "Kassian Vorler"
+          ],
+          [
+                    "livya",
+                    "Livya Vesper"
+          ],
+          [
+                    "lyora",
+                    "Liora"
+          ],
+          [
+                    "lysara",
+                    "Lysara Voss"
+          ],
+          [
+                    "natasha",
+                    "Natasha"
+          ],
+          [
+                    "nyx",
+                    "Nhara"
+          ],
+          [
+                    "nyra",
+                    "Nyra Cast"
+          ],
+          [
+                    "oliver",
+                    "Oliver Etheon"
+          ],
+          [
+                    "rebeka",
+                    "Rebeka Quesada"
+          ],
+          [
+                    "riccardo",
+                    "Riccardo"
+          ],
+          [
+                    "rosalinda",
+                    "Rosalinda"
+          ],
+          [
+                    "rosaline",
+                    "Rosaline Valmont"
+          ],
+          [
+                    "samantha",
+                    "Samantha Hutson"
+          ],
+          [
+                    "selene",
+                    "Selene Valmont"
+          ],
+          [
+                    "simone",
+                    "Simone Deames"
+          ],
+          [
+                    "soben",
+                    "Soben"
+          ],
+          [
+                    "sylas",
+                    "Sylas Cross"
+          ],
+          [
+                    "syra",
+                    "Syra Vael"
+          ],
+          [
+                    "thalzyra",
+                    "ThalZyra"
+          ],
+          [
+                    "velaria",
+                    "Velaria"
+          ],
+          [
+                    "vera",
+                    "Vera Tyrrell"
+          ],
+          [
+                    "violet",
+                    "Violet Wild"
+          ],
+          [
+                    "yareth",
+                    "Jarez"
+          ],
+          [
+                    "zarek",
+                    "Zarek Vael"
+          ]
+];
+        order.push(["nyarlathotep", "Nyarlathotep"], ["ariok", "Ariok"], ["jonathan", "Jonathan"]);
+        order.sort((a, b) => a[1].localeCompare(b[1], "es"));
         const currentIndex = order.findIndex(([id]) => id === personajeId);
         if (currentIndex < 0) return;
 

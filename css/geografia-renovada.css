@@ -1,0 +1,160 @@
+/* Geografía: un atlas visual con tarjetas y fichas de lectura. */
+body.mundo-page[data-galaxy="geography"] {
+    padding: 125px 6% 80px;
+}
+
+body[data-galaxy="geography"] .mundo-content {
+    max-width: 1500px;
+}
+
+body[data-galaxy="geography"] .mundo-hero {
+    max-width: 100%;
+    padding: 1.5rem 0 3rem;
+    text-align: left;
+}
+
+body[data-galaxy="geography"] .mundo-hero::after { display: none; }
+body[data-galaxy="geography"] .mundo-subtitle { margin-left: 0; }
+
+body[data-galaxy="geography"] .mundo-mapa {
+    display: grid;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(2rem, 4vw, 4rem);
+    background: linear-gradient(120deg, #291821, #1a1519 75%);
+    border: 1px solid rgba(155, 130, 123, .16);
+}
+
+body[data-galaxy="geography"] .mundo-mapa-header { text-align: left; }
+body[data-galaxy="geography"] .mundo-mapa-header span,
+body[data-galaxy="geography"] .directorio-kicker,
+body[data-galaxy="geography"] .categoria-numero {
+    color: #d7ad60;
+    font: 600 .75rem/1.5 Arial, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+body[data-galaxy="geography"] .mundo-mapa-header h2,
+body[data-galaxy="geography"] .directorio-header h2 {
+    margin: .6rem 0 1rem;
+    color: #f2eee8;
+    font: 400 clamp(2rem, 3.2vw, 3.4rem)/1.12 Georgia, serif;
+    text-shadow: none;
+}
+body[data-galaxy="geography"] .mundo-mapa-header p,
+body[data-galaxy="geography"] .directorio-header p {
+    color: #c1bbc2;
+    font: 1rem/1.7 Georgia, serif;
+}
+/* El marco se ajusta al tamaño real del mapa y mantiene márgenes iguales. */
+body[data-galaxy="geography"] .mundo-mapa-image {
+    width: fit-content;
+    max-width: 100%;
+    justify-self: center;
+}
+body[data-galaxy="geography"] .mundo-mapa-image img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 480px;
+    margin: 0 auto;
+}
+
+body[data-galaxy="geography"] .directorio-lunaterra { margin-top: 6rem; }
+body[data-galaxy="geography"] .directorio-header {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+}
+body[data-galaxy="geography"] .directorio-header p {
+    margin-left: 0;
+    margin-right: 0;
+}
+body[data-galaxy="geography"] .directorio-categoria { margin: 3.5rem 0; }
+body[data-galaxy="geography"] .directorio-habitaciones { padding-top: 3rem; }
+body[data-galaxy="geography"] .categoria-cabecera {
+    align-items: end;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(155, 130, 123, .2);
+}
+body[data-galaxy="geography"] .categoria-cabecera h3 {
+    color: #f2eee8;
+    font: 400 2rem/1.2 Georgia, serif;
+    letter-spacing: 0;
+}
+body[data-galaxy="geography"] .categoria-total { color: #b7b4bd; font-size: .75rem; }
+body[data-galaxy="geography"] .directorio-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+body[data-galaxy="geography"] .lugar-ficha {
+    min-width: 0;
+    border: 1px solid rgba(155, 130, 123, .18);
+    background: #1c171c;
+    overflow: hidden;
+}
+body[data-galaxy="geography"] .lugar-ficha:hover { border-color: #d7ad60; }
+body[data-galaxy="geography"] .lugar-ficha summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'cover cover' 'title toggle' 'type toggle';
+    align-content: start;
+    gap: .5rem 1rem;
+    height: 100%;
+    padding: 0 0 1.25rem;
+}
+body[data-galaxy="geography"] .lugar-portada {
+    grid-area: cover;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    margin-bottom: .6rem;
+}
+body[data-galaxy="geography"] .lugar-ficha:not(.tiene-portada) summary { padding-top: 1.25rem; }
+body[data-galaxy="geography"] .ficha-titulo,
+body[data-galaxy="geography"] .ficha-tipo { margin-left: 1.25rem; }
+body[data-galaxy="geography"] .ficha-titulo {
+    color: #f2eee8;
+    font: 400 1.35rem/1.25 Georgia, serif;
+    letter-spacing: 0;
+}
+body[data-galaxy="geography"] .ficha-tipo { color: #b7b4bd; font: .85rem/1.45 Arial, sans-serif; }
+body[data-galaxy="geography"] .ficha-toggle { margin-right: 1.25rem; color: #d7ad60; }
+body[data-galaxy="geography"] summary:focus-visible { outline: 2px solid #d7ad60; outline-offset: -3px; }
+
+.geo-record-window, .geo-viewer-window { background: #1a1519; border-color: rgba(155, 130, 123, .25); }
+.geo-record-heading h2 { color: #f2eee8; font-family: Georgia, serif; letter-spacing: 0; }
+.geo-record-body p { color: #d2cdd2; font: 1rem/1.8 Georgia, serif; }
+.geo-record-body .lugar-galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.geo-record-body img { max-width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+    body[data-galaxy="geography"] .directorio-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body[data-galaxy="geography"] .mundo-mapa { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+    body[data-galaxy="geography"] .directorio-lista { grid-template-columns: 1fr; }
+}
+
+/* Mostrar la galería completa dentro de cada registro territorial. */
+.geo-record-body .ficha-contenido { padding: 0; }
+.geo-record-body .lugar-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.geo-record-body .lugar-galeria img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; }
+.geo-record-body .lugar-imagen img { aspect-ratio: auto; object-fit: contain; }
+@media (max-width: 580px) { .geo-record-body .lugar-galeria { grid-template-columns: 1fr; } }
+
+/* Centrar las imágenes únicas sin alterar las galerías de varias fotos. */
+body[data-galaxy="geography"] .lugar-galeria > img:only-child,
+body[data-galaxy="geography"] .lugar-imagen > img:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+}

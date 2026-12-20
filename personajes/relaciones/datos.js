@@ -1,27 +1,51 @@
 /* Registro editorial de relaciones. Mantener un solo vínculo por pareja. */
 window.VELO_RELATIONS_DATA = (() => {
   const people = [
-    ["adramalick", "Adramalick", "", "origen"], ["alara", "Alara", "", "independiente"],
-    ["amara", "Amara", "", "independiente", "fallecida"], ["angel", "Ángel", "", "bastion"],
-    ["aster", "Aster", "", "bastion"], ["bella", "Bella Duvall", "", "bastion"],
+    ["adorian", "Adorian Valmont", "", "independiente", "desconocido"],
+    ["alessandro", "Alessandro Orsini", "", "bastion", "fallecido"],
+    ["amarok", "Amarok", "", "origen", "fallecido"],
+    ["anabella", "Anabella Valmont", "", "independiente", "desconocido"],
+    ["bianca", "Bianca Orsini", "", "bastion", "fallecida"],
+    ["camile", "Camille Valmont", "", "independiente", "fallecida"],
+    ["carmilla", "Carmilla Von Richter", "", "origen", "fallecida"],
+    ["cassian", "Cassian Valmont", "", "independiente", "desconocido"],
+    ["charles", "Charles", "", "bastion", "fallecido"],
+    ["cire", "Cire", "", "origen", "desconocido"],
+    ["erebo", "Erebo", "", "bastion", "fallecido"],
+    ["finalys", "Finalish", "", "origen", "fallecido"],
+    ["izel", "Izel", "", "bastion", "fallecida"],
+    ["lyora", "Liora", "", "bastion", "fallecida"],
+    ["oliver", "Oliver Etheon", "", "origen", "fallecido"],
+    ["rebeka", "Rebeka Quesada", "", "origen", "desconocido"],
+    ["rosalinda", "Rosalinda", "", "origen", "fallecida"],
+    ["samantha", "Samantha Hutson", "", "origen", "fallecida"],
+    ["thalzyra", "ThalZyra", "", "origen", "fallecida"],
+    ["velaria", "Velaria", "", "desconocido"],
+    ["violet", "Violet Wild", "", "origen", "fallecida"],
+    ["adramalick", "Adramalick", "", "origen", "fallecido"], ["alara", "Alara de la Fuente", "", "independiente", "fallecida"],
+    ["amara", "Amara de la Fuente", "", "independiente", "fallecida"], ["angel", "Ángel", "", "bastion"],
+    ["aster", "Aster", "", "bastion", "fallecido"], ["bella", "Bella Duvall", "", "bastion", "activa"],
     ["conchi", "Conchi", "", "bastion"], ["concho", "Concho", "", "bastion"],
-    ["darian", "Darian", "", "independiente"], ["eiden", "Eiden", "", "bastion"],
+    ["darian", "Darian", "", "independiente"], ["eiden", "Eiden", "", "bastion", "fallecido"],
     ["elara", "Elara Vael", "", "bastion"], ["eleanor", "Eleanor Eynard", "Elisa", "independiente"],
     ["elias", "Elías Rivas", "", "bastion"], ["erys", "Erys Salazar", "", "bastion"],
-    ["garret", "Garret Cross", "", "bastion"], ["gideon", "Gideon", "", "bastion"],
-    ["hera", "Hera Orsini", "Eliana Orsini Rossi", "bastion"], ["jassper", "Jassper", "", "bastion"],
+    ["garret", "Garret Cross", "", "bastion", "fallecido"], ["gideon", "Gideon Hammer", "", "bastion"],
+    ["hera", "Eliana", "Hera", "bastion", "fallecida"], ["jassper", "Jassper", "", "bastion", "fallecido"],
     ["kael", "Kael Vael", "", "bastion"], ["kassian", "Kassian Vorler", "", "bastion"],
     ["livya", "Livya Vesper", "", "bastion", "fallecida"], ["lysara", "Lysara Voss", "", "bastion"],
+    ["jonathan", "Jonathan", "El Camello", "origen", "desconocido"],
+    ["ariok", "Ariok", "", "desconocido"], ["nyarlathotep", "Nyarlathotep", "", "desconocido"],
     ["natasha", "Natasha", "", "bastion"], ["nyx", "Nhara", "Nyx", "bastion"],
-    ["riccardo", "Riccardo", "", "bastion"], ["nyra", "Nyra Cast", "", "bastion"],
+    ["riccardo", "Riccardo", "", "bastion"], ["nyra", "Nyra Cast", "", "bastion", "fallecida"],
     ["rosaline", "Rosaline Valmont", "", "origen"], ["selene", "Selene Valmont", "", "bastion", "fallecida"],
-    ["simone", "Simone Deames", "", "bastion"], ["soben", "Soben", "", "bastion", "fallecido"],
-    ["sylas", "Sylas Cross", "", "bastion"], ["syra", "Syra Vael", "", "bastion"],
-    ["vera", "Vera Tyrrel", "", "bastion"], ["yareth", "Yareth", "", "desconocido"],
+    ["simone", "Simone Deames", "", "bastion", "fallecida"], ["soben", "Soben", "", "bastion", "fallecido"],
+    ["sylas", "Sylas Cross", "", "bastion", "fallecido"], ["syra", "Syra Vael", "", "bastion"],
+    ["vera", "Vera Tyrrell", "", "bastion"], ["yareth", "Jarez", "", "desconocido", "fallecido"],
     ["zarek", "Zarek Vael", "", "bastion"]
   ].map(([id, name, alias, affiliation, life = "desconocido"]) => ({
     id, name, alias, affiliation, life,
-    portrait: `../../imagenes/foto_perfil/foto_perfil_${id === "nyx" ? "nhara" : id === "eiden" ? "eliden" : id}.png`,
+    portraitPending: id === "jonathan",
+    portrait: id === "jonathan" ? "../../imagenes/retratos-ligeros/pendiente.svg" : `../../imagenes/retratos-ligeros/foto_perfil_${id === "nyx" ? "nhara" : id === "eiden" ? "eliden" : id}${["angel", "darian", "eleanor", "lyora", "nyx", "velaria"].includes(id) ? "-rework" : ""}.jpg`,
     dossier: `../expedientes/expediente.html?personaje=${id}`
   }));
 
@@ -66,7 +90,7 @@ window.VELO_RELATIONS_DATA = (() => {
   add("amara", "syra", ["Estratégica", "Conflicto"], "Pacto de sangre y tensión", "Tienen un pacto de sangre y cierta tensión entre ellas. Se desconoce la causa de la tensión.", "incompleto", { pactId: "pacto-sangre-amara-syra" });
   add("angel", "darian", "Personal", "Cercanía y posible atracción unilateral", "Son personas muy cercanas. Ángel sintió atracción por Darian; se desconoce si él correspondía a esos sentimientos o si los conocía.", "sin-cierre", { direction: "a-to-b", reciprocity: "no-confirmada" });
   add("aster", "eiden", ["Profesional", "Personal"], "Compañeros y amigos", "Son compañeros de departamento y de estudios, además de amigos.");
-  add("aster", "syra", ["Profesional", "Personal"], "Superior y subordinado; admiración", "Aster es superior de Syra en Investigación. Se llevan bien y Aster la admira.");
+  add("aster", "syra", ["Profesional", "Personal"], "Compañeros; amor platónico", "Aster siente amor platónico por Syra.", "historico");
   add("bella", "elias", ["Personal", "Familia"], "Figura paterna", "Elías es una figura paterna para Bella.");
   add("bella", "kassian", "Personal", "Amor platónico no correspondido", "Bella siente por Kassian un amor platónico que, según la información disponible, no es correspondido. Se desconoce si él lo sabe.", "sin-cierre", { direction: "a-to-b", reciprocity: "no-correspondido-segun-registro" });
   add("bella", "selene", "Personal", "Buena relación personal", "Se llevaban bien. El secuestro de Bella estuvo relacionado con el sacrificio de Selene para salvar al grupo.", "historico", { events: ["secuestro-bella-sacrificio-selene"] });
@@ -81,8 +105,11 @@ window.VELO_RELATIONS_DATA = (() => {
   add("elias", "vera", ["Personal", "Profesional"], "Figura paterna y mentor", "Elías es una figura paterna para Vera y también su mentor.");
   add("elias", "garret", ["Personal", "Profesional"], "Confianza y referencia personal", "Se llevan muy bien. Garret considera a Elías una figura de referencia y confía en él. No consta que Elías sea una figura paterna para Garret.");
   add("elias", "zarek", "Personal", "Amistad y confidencia", "Son buenos amigos y confidentes.");
+  add("zarek", "lysara", "Personal", "Amistad", "Zarek y Lysara son amigos.");
+  add("zarek", "kassian", "Personal", "Amistad", "Zarek y Kassian son amigos.");
+  add("zarek", "simone", "Personal", "Amistad", "Zarek y Simone son amigos.");
   add("elias", "kael", ["Personal", "Profesional"], "Figura paterna y mentor", "Elías es mentor de Kael y una figura paterna para él.");
-  add("elias", "syra", "Personal", "Vínculo en desarrollo con dimensión romántica", "Existe una cercanía emocional creciente. Ninguno ha expresado abiertamente lo que siente y no mantienen una relación formal.", "desarrollo", { reciprocity: "sentimientos-no-expresados-por-ambos" });
+  add("elias", "syra", ["Personal", "Familia"], "Matrimonio", "Syra y Elías están casados y viven juntos en Asturias.", "actual");
   add("elias", "lysara", ["Profesional", "Personal"], "Colaboración, amistad y tensión romántica pasada", "Han trabajado juntos durante años y se entienden bien. Existió cierta tensión romántica, pero nunca fueron pareja; esa tensión está superada.", "superado");
   add("elias", "simone", ["Profesional", "Personal"], "Buena relación profesional y personal", "Llevan años trabajando juntos y mantienen una buena relación y entendimiento mutuo.");
   add("elias", "kassian", ["Profesional", "Personal"], "Buena relación profesional y personal", "Comparten años de trabajo y mantienen una relación especialmente buena, tanto personal como profesional.");
@@ -90,15 +117,15 @@ window.VELO_RELATIONS_DATA = (() => {
   add("erys", "sylas", "Personal", "Amistad cercana", "Son amigos cercanos.");
   add("erys", "simone", "Profesional", "Superior y sucesora", "Simone es superior de Erys y Erys su sucesora. Se llevan bien, aunque la relación es principalmente profesional.");
   add("garret", "sylas", ["Familia", "Conflicto"], "Hermanos gemelos y rivalidad", "Son hermanos gemelos. La relación está deteriorada y marcada por los celos, las comparaciones y una rivalidad activa.", "actual");
-  add("garret", "syra", "Personal", "Amistad íntima", "Son mejores amigos. Un problema del pasado afectó a la relación, pero ya está superado.");
+  add("garret", "syra", "Personal", "Amistad y amor platónico", "Son mejores amigos y Garret siente amor platónico por Syra.", "historico");
   add("garret", "selene", "Personal", "Amistad y atracción mutua no desarrollada", "Fueron amigos y existió una atracción mutua, aunque pequeña. Nunca desarrollaron una relación romántica. Selene falleció.", "historico", { events: ["secuestro-bella-sacrificio-selene"] });
   add("garret", "kassian", "Conflicto", "Antipatía", "Se caen mal y prefieren no compartir espacio. Se toleran; se desconoce la causa.");
   add("garret", "lysara", ["Profesional", "Personal"], "Sucesión y confianza", "Garret es sucesor de Lysara. Ella confía en él.");
   add("garret", "vera", "Personal", "Amistad cercana", "Son amigos cercanos.");
-  add("garret", "kael", "Personal", "Amistad cercana", "Son amigos y mantienen una relación cercana.");
-  add("hera", "nyx", ["Personal", "Profesional"], "Amistad con intimidad y confianza", "Mantienen una relación de amigas con derecho a roce, basada también en la confianza.");
+  add("garret", "kael", "Personal", "Mejores amigos", "Son mejores amigos.", "historico");
+  add("hera", "nyx", ["Personal", "Profesional"], "Amistad y binomio", "Eliana y Nyx son amigas y binomio.");
   add("hera", "riccardo", "Personal", "Amistad íntima", "Son mejores amigos. Fueron binomio cuando Hera trabajaba en Italia.");
-  add("kael", "vera", "Personal", "Vínculo romántico profundo sin etiqueta", "Ambos se consideran el amor de sus vidas, pero evitan definir la relación por miedo a estropearla.", "desarrollo", { reciprocity: "mutua-sin-etiqueta" });
+  add("kael", "vera", "Personal", "Pareja", "Kael y Vera son pareja.", "actual");
   add("kael", "selene", "Personal", "Relación romántica pasada y amistad posterior", "Fueron pareja y, tras romper, se hicieron amigos. Selene falleció mientras mantenían esa amistad.", "historico");
   add("kael", "kassian", "Profesional", "Jefe y sucesor; respeto mutuo", "Kassian dirige Inteligencia y Kael es su sucesor. Se respetan y se llevan bien, pero no son amigos. Kael admira a Kassian.");
   add("kael", "soben", ["Personal", "Profesional"], "Amistad íntima y compañeros", "Fueron mejores amigos y compañeros. Soben falleció.", "historico");
@@ -107,7 +134,10 @@ window.VELO_RELATIONS_DATA = (() => {
   add("kassian", "simone", ["Profesional", "Personal"], "Amistad profesional y confianza", "Mantienen una relación cercana y de confianza, sin dimensión romántica confirmada.");
   add("kassian", "lysara", ["Profesional", "Personal"], "Buena relación profesional y personal", "Mantienen una buena relación profesional y personal.");
   add("lysara", "simone", ["Personal", "Profesional"], "Binomio y amistad de juventud", "Son binomio y amigas desde la juventud. Hubo tensión y fricción, pero nunca una relación romántica; la tensión está superada.", "superado");
-  add("lysara", "nyx", "Profesional", "Superior y subordinada", "Lysara es superior de Nhara en Operaciones Especiales. Mantienen una buena relación profesional.");
+  add("lysara", "nyx", "Profesional", "Superior y subordinada", "Lysara y Nhara pertenecen al Departamento de Espionaje.");
+  add("lysara", "hera", "Personal", "Pareja", "Lysara y Eliana, conocida como Hera, son pareja.");
+  add("lysara", "syra", ["Personal", "Profesional"], "Amistad y referencia", "Lysara es amiga y referente de Syra; ambas pertenecen a Espionaje.");
+  add("riccardo", "nyx", "Personal", "Interés amoroso", "Nyx es un interés amoroso de Riccardo.");
   add("lysara", "vera", "Personal", "Aprecio y vínculo histórico", "Se conocen desde hace años y se aprecian mutuamente. Ambas participaron en las circunstancias relacionadas con el rescate y la acogida de Bella.", "historico");
   add("nyx", "syra", "Personal", "Amistad", "Fueron amigas muy cercanas durante la adolescencia. Actualmente mantienen una relación de amistad.");
   add("nyra", "sylas", ["Personal", "Profesional"], "Binomio y amistad cercana", "Son binomio y amigos cercanos.");
@@ -117,6 +147,59 @@ window.VELO_RELATIONS_DATA = (() => {
   add("selene", "vera", "Personal", "Amistad", "Eran amigas; no consta una cercanía especial más allá de esa amistad.", "historico");
   add("soben", "adramalick", "Conflicto", "Asesinato, fusión de almas y uso del cuerpo como recipiente", "Adramalick asesinó a Soben. Posteriormente, sus almas se fusionaron y Adramalick utilizó el cuerpo de Soben como recipiente. Se desconocen las circunstancias exactas y cuándo ocurrió la fusión.", "historico", { events: ["asesinato-soben-fusion"] });
   add("syra", "vera", ["Familia", "Personal"], "Cuñadas y relación personal", "Vera es cuñada de Syra por su vínculo con Kael. También mantienen una relación personal.");
+
+  // Vínculos ya documentados en los expedientes existentes.
+  add("adorian", "rosaline", "Familia", "Padre e hija", "Adorian es el padre de Rosaline.");
+  add("anabella", "rosaline", "Familia", "Madre e hija", "Anabella es la madre de Rosaline.");
+  add("anabella", "selene", "Familia", "Abuela y nieta", "Anabella fue un gran apoyo para Selene.");
+  add("adorian", "selene", "Familia", "Abuelo y nieta", "Adorian es el abuelo de Selene.");
+  add("cassian", "rosaline", "Familia", "Matrimonio", "Cassian es el marido de Rosaline; es distinto de Kassian Vorler.");
+  add("cassian", "selene", "Familia", "Padre e hija", "Cassian es el padre de Selene.");
+  add("cassian", "camile", "Familia", "Padre e hija", "Cassian es el padre de Camille.");
+  add("camile", "rosaline", "Familia", "Madre e hija", "Camille es hija de Rosaline.");
+  add("camile", "selene", "Familia", "Hermanas", "Camille era la hermana pequeña de Selene.", "historico");
+  add("alessandro", "hera", "Familia", "Padre e hija", "Alessandro es el padre de Eliana, conocida como Hera.", "historico");
+  add("bianca", "hera", "Familia", "Madre e hija", "Bianca es la madre de Eliana, conocida como Hera.", "historico");
+  add("charles", "elias", ["Personal", "Profesional"], "Amistad y compañeros de misiones", "Charles fue uno de los mejores amigos de Elías y su compañero de misiones.", "historico");
+  add("amarok", "adramalick", "Estratégica", "Unión de almas", "El alma de Amarok forma parte de Adramalick.");
+  add("rosalinda", "adramalick", "Estratégica", "Unión de almas", "El alma de Rosalinda forma parte de Adramalick.");
+  add("carmilla", "adramalick", "Personal", "Seguidora", "Carmilla Von Richter es seguidora de Adramalick.");
+
+  // Relaciones presentes en los documentos de personajes.
+  add("adorian", "anabella", "Familia", "Matrimonio", "Adorian y Anabella están casados.");
+  add("alessandro", "bianca", "Familia", "Matrimonio", "Alessandro y Bianca son los padres de Eliana.", "historico");
+  add("amarok", "rosalinda", "Familia", "Matrimonio", "Amarok y Rosalinda estaban casados.", "historico");
+  add("carmilla", "violet", "Personal", "Pareja", "Carmilla reclutó a Violet para Origen y ambas mantuvieron una relación abierta.", "historico");
+  add("carmilla", "oliver", ["Personal", "Profesional"], "Mentora y alumno", "Carmilla enseñó a Oliver a comprender y utilizar sus poderes.", "historico");
+  add("lyora", "soben", "Profesional", "Mentoría", "Soben fue mentor de Liora.");
+  add("rebeka", "selene", "Personal", "Antigua amistad", "Rebeka y Selene fueron mejores amigas.", "historico");
+
+  // Vínculos familiares compartidos por las generaciones de los Valmont.
+  add("adorian", "camile", "Familia", "Abuelo y nieta", "Adorian es el abuelo de Camille.");
+  add("anabella", "camile", "Familia", "Abuela y nieta", "Anabella es la abuela de Camille.");
+  add("adorian", "cassian", "Familia", "Suegro y yerno", "Adorian es el padre de Rosaline, esposa de Cassian.");
+  add("anabella", "cassian", "Familia", "Suegra y yerno", "Anabella es la madre de Rosaline, esposa de Cassian.");
+
+  // Vínculos confirmados; la naturaleza queda pendiente.
+  add("adramalick", "yareth", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("alessandro", "zarek", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("alessandro", "elara", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("alessandro", "rosaline", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("bella", "lysara", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("bella", "syra", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("bella", "hera", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("bianca", "zarek", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("bianca", "elara", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("bianca", "rosaline", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("carmilla", "syra", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("elara", "lysara", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("eleanor", "hera", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("eleanor", "syra", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("hera", "elias", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("garret", "simone", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("oliver", "hera", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("rosaline", "elara", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
+  add("soben", "garret", "Pendiente", "Pendiente", "La naturaleza de este vínculo está pendiente de concretar.");
 
   const events = [
     { id: "muerte-amara", title: "Muerte de Amara", description: "Durante el combate contra una criatura traída del Velo por Origen, Amara recibió un golpe mortal que la partió por la mitad. La fecha y el lugar no constan en este registro.", people: ["amara"], time: "Sin fecha registrada", type: "Fallecimiento" },
@@ -130,12 +213,9 @@ window.VELO_RELATIONS_DATA = (() => {
   ];
 
   const externalReferences = {
+    aster: [{ name: "Emma", type: "Vínculo familiar", text: "Emma es la hermana pequeña de Aster." }],
     eleanor: [{ name: "Kristine", type: "Vínculo personal profundo", text: "La relación comenzó como amistad y se volvió mucho más profunda. Fueron separadas y Eleanor nunca supo qué ocurrió con Kristine. La naturaleza exacta del vínculo no está confirmada; no se afirma que fueran pareja." }],
-    gideon: [{ name: "Hija de Gideon (identidad desconocida)", type: "Vínculo familiar", text: "Gideon tiene una hija, pero se desconoce su identidad. No se crea una ficha individual para ella." }],
-    hera: [{ name: "Alessandro Orsini", type: "Vínculo familiar", text: "Es el padre de Eliana Orsini Rossi (Hera Orsini). No tiene expediente en el registro de personajes." }, { name: "Bianca Rossi", type: "Vínculo familiar", text: "Es la madre de Eliana Orsini Rossi (Hera Orsini). No tiene expediente en el registro de personajes." }],
-    rosaline: [{ name: "Cassian", type: "Vínculo familiar", text: "Es el marido de Rosaline y padre de Selene. Es distinto de Kassian Vorler; no existe expediente de Cassian en el registro de personajes." }, { name: "Camille Valmont", type: "Vínculo familiar", text: "Hija fallecida de Rosaline y hermana de Selene; no tiene expediente en el registro de personajes." }, { name: "Anabella", type: "Vínculo familiar", text: "Madre de Rosaline y abuela de Selene; no tiene expediente en el registro de personajes." }, { name: "Adorian", type: "Vínculo familiar", text: "Padre de Rosaline y abuelo de Selene; no tiene expediente en el registro de personajes." }],
-    selene: [{ name: "Cassian", type: "Vínculo familiar", text: "Padre de Selene y marido de Rosaline; no tiene expediente en el registro de personajes. No confundir con Kassian Vorler." }, { name: "Camille Valmont", type: "Vínculo familiar", text: "Hermana fallecida de Selene; no tiene expediente en el registro de personajes." }, { name: "Anabella", type: "Vínculo familiar y afectivo", text: "Abuela de Selene y su principal apoyo emocional; no tiene expediente en el registro de personajes." }, { name: "Adorian", type: "Vínculo familiar", text: "Abuelo de Selene; no consta una relación especialmente cercana. No tiene expediente en el registro de personajes." }],
-    jassper: [{ name: "Bastión", type: "Vínculo institucional", text: "Jassper es psiquiatra de Bastión. El registro no lo considera enemigo ni afirma una relación personal con todos los miembros." }]
+    gideon: [{ name: "Kiara Hammer", type: "Vínculo familiar", text: "Es la hija de Gideon Hammer. No tiene expediente individual." }],
   };
 
   return { people, relationships, events, pacts, externalReferences };

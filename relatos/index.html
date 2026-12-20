@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relatos, documentos e imágenes del mundo de VELO.">
+  <title>Relato | VELO</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="relatos.css">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="../index.html">VELO</a>
+    <div class="navlinks"><a href="../mundo/mundo.html">El mundo</a><a href="../personajes/personajes.html">Personajes</a><a href="../organizaciones/organizaciones.html">Organizaciones</a><a href="index.html">Relatos y archivo</a></div>
+  </nav>
+  <main class="editorial-page">
+    <header class="editorial-header">
+      <p class="world-kicker">Voces, huellas y recuerdos</p>
+      <h1 class="editorial-title">Historias que<br><em>permanecen.</em></h1>
+      <p class="editorial-lede">Algunas historias se cuentan en primera persona. Otras sobreviven en una carta, un documento o una imagen. Cada una ofrece una forma distinta de acercarse a Lunaterra.</p>
+    </header>
+    <label class="relatos-search"><span>Buscar un relato</span><input id="buscar-relatos" type="search" placeholder="Busca por título o apartado…" autocomplete="off"></label>
+    <div id="relatos-lista"></div>
+    <p id="relatos-sin-resultados" hidden>No hay relatos que coincidan con la búsqueda.</p>
+  </main>
+  <footer class="site-footer velo-footer"><a class="velo-footer-brand" href="../index.html">VELO<span>✦</span></a><p>Todo deja rastro, incluso aquello que nunca existió.</p></footer>
+  <script src="../js/core.js"></script>
+  <script src="../archivo/datos.js"></script>
+  <script src="../personajes/relaciones/datos.js"></script>
+  <script src="datos-relatos.js"></script>
+  <script src="relatos.js"></script>
+</body>
+</html>

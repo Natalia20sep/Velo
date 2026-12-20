@@ -1,0 +1,21 @@
+window.personaje = {
+  "nombre": "Jonathan",
+  "alias": "El Camello",
+  "edad": "30 años",
+  "altura": "1,70 m",
+  "estado": "Desconocido",
+  "afiliacion": "Origen",
+  "departamento": "Desconocido",
+  "cargo": "Desconocido",
+  "trabajo": "Vendedor de sustancias",
+  "poder": "Desconocido",
+  "linaje": "Desconocido",
+  "prodigio": "Desconocido",
+  "familia": "Desconocido",
+  "relaciones": "",
+  "lugarDeNacimiento": "Lunaterra",
+  "descripcion": "Jonathan es un hombre bastante despreocupado, de carácter informal y hábitos poco saludables. Tiene una actitud pasota, suele mostrarse desaliñado y parece vivir más pendiente de sus propios intereses que de cualquier otra cosa. Es un tipo callejero, oportunista y con cierta labia, acostumbrado a buscarse la vida y salir del paso como puede. Se dedica al tráfico de drogas.",
+  "historia": "Desconocido",
+  "frasesCelebres": [],
+  "galeria": []
+};

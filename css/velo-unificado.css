@@ -1,0 +1,222 @@
+/* VELO · Identidad compartida de las páginas interiores.
+   Los módulos anteriores conservan la estructura y los comportamientos;
+   aquí se reúnen color, tipografía y acabados para que sigan la portada. */
+:root {
+    --bg: #130f13;
+    --bg-soft: #1a1519;
+    --panel: #1c171c;
+    --panel2: #221b20;
+    --panel3: #291821;
+    --ink: #f2eee8;
+    --muted: #c1bbc2;
+    --muted2: #a39ba6;
+    --gold: #d7ad60;
+    --gold-light: #b69d92;
+    --gold-dark: #705857;
+    --violet: #77124a;
+    --violet-light: #cb96bb;
+    --line: rgba(155, 130, 123, .22);
+    --line-soft: rgba(255, 255, 255, .09);
+}
+
+html { background: var(--bg); color-scheme: dark; }
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+body::before, body::after { display: none; }
+
+/* Navegación: misma escala y colores que la portada. */
+body > nav {
+    padding: 22px 6%;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(19, 15, 19, .96);
+    box-shadow: none;
+}
+body > nav::before, body > nav::after { display: none; }
+body > nav .logo {
+    color: var(--ink);
+    font: bold 1.25rem/1 Georgia, serif;
+    letter-spacing: .3em;
+    text-shadow: none;
+}
+body > nav .logo::before { display: none; }
+body > nav .logo::after {
+    content: '✦';
+    margin-left: .2em;
+    color: var(--gold);
+    font-size: .65em;
+}
+.navlinks { gap: 2rem; }
+.navlinks a, .nav-dropdown-btn {
+    color: var(--ink);
+    font: 500 .78rem/1.2 Arial, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.navlinks a:hover, .nav-dropdown-btn:hover { color: var(--gold); }
+.nav-dropdown-menu {
+    min-width: 190px;
+    background: #1c171c;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .35);
+}
+.nav-dropdown-menu a { font-size: .76rem; line-height: 1.4; }
+.nav-dropdown-menu a:hover { background: #291821; }
+
+/* Cabeceras de sección y lectura editorial. */
+.mundo-hero, .bastion-hero, .entidad-hero {
+    max-width: 900px;
+    margin-inline: auto;
+    padding-bottom: 4.5rem;
+}
+.mundo-hero::before, .bastion-hero::before, .entidad-hero::before { display: none; }
+.mundo-hero::after, .bastion-hero::after, .entidad-hero::after {
+    height: 28px;
+    background: linear-gradient(var(--gold), transparent);
+}
+.mundo-hero h1, .bastion-hero h1, .entidad-hero h1,
+.archive-page .mundo-hero h1, .gallery-header h1 {
+    color: var(--ink);
+    font: 400 clamp(2.8rem, 4.5vw, 4.5rem)/1.08 Georgia, serif;
+    letter-spacing: .01em;
+    text-shadow: none;
+}
+.mundo-kicker, .bastion-kicker, .entidad-kicker {
+    color: var(--gold);
+    font: 600 .75rem/1.4 Arial, sans-serif;
+    letter-spacing: .18em;
+}
+.mundo-subtitle, .bastion-intro, .entidad-intro {
+    max-width: 60ch;
+    margin: 1.2rem auto 0;
+    color: var(--muted);
+    font: 1rem/1.7 Georgia, serif;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.mundo-text p, .bastion-history-text p, .entidad-lore p,
+.ficha-contenido p, .event p {
+    color: var(--muted);
+    font: 1rem/1.8 Georgia, serif;
+}
+
+/* Tarjetas del mundo y de las organizaciones. */
+.mundo-section-list {
+    width: 100%;
+    max-width: 1200px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+}
+.mundo-section-row, .organizacion-card, .character-card,
+.universidad-link, .lugar-ficha {
+    border: 1px solid rgba(155, 130, 123, .18);
+    background: linear-gradient(145deg, #291821, #1a1519);
+    box-shadow: none;
+}
+.mundo-section-row {
+    min-height: 250px;
+    padding: 1.75rem;
+    transition: border-color .2s, transform .2s;
+}
+.mundo-section-row:hover, .organizacion-card:hover,
+.character-card:hover, .universidad-link:hover {
+    border-color: var(--gold);
+    box-shadow: none;
+}
+.mundo-section-number {
+    display: block;
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    color: var(--gold);
+    font: 600 .75rem/1.4 Arial, sans-serif;
+}
+.mundo-section-copy h2, .organizacion-card h3,
+.event h3, .ficha-titulo {
+    color: var(--ink);
+    font: 400 1.7rem/1.2 Georgia, serif;
+    text-shadow: none;
+}
+.mundo-section-copy p, .organizacion-card .muted,
+.universidad-info em {
+    color: var(--muted);
+    font: 1rem/1.65 Georgia, serif;
+}
+.organizacion-card::before, .organizacion-card::after,
+.character-card::before, .character-card::after { display: none; }
+.organizacion-card .mark { box-shadow: none; }
+.organizacion-card .mark.organization-logo {
+    width: 120px;
+    height: 120px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.organizacion-card .mark.organization-logo::before,
+.organizacion-card .mark.organization-logo::after { display: none; }
+.universidad-link .universidad-mark.organization-logo {
+    width: 70px;
+    height: 70px;
+    flex: 0 0 70px;
+    border: 0;
+    background: transparent;
+}
+.organization-logo img { object-fit: contain; }
+.organizacion-card-link, .mundo-access-button {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Archivo, controles y pie comparten el mismo fondo contenido. */
+.archive-query, .archive-document, .archive-record,
+.archive-card, .archive-row, .lugar-ficha,
+.bastion-ficha, .bastion-symbol, .timeline-story-grid article {
+    background: #1c171c;
+    border-color: var(--line);
+    box-shadow: none;
+}
+input, select, textarea { font-size: 1rem; }
+.site-footer {
+    background: var(--bg);
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: none;
+}
+.site-footer-brand { color: var(--ink); font-family: Georgia, serif; }
+.site-footer-epigraph { color: var(--muted); font: italic 1rem/1.5 Georgia, serif; }
+
+@media (max-width: 900px) {
+    .mundo-section-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .mundo-section-list { grid-template-columns: 1fr; }
+    .mundo-section-row { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Emblemas circulares en el directorio de organizaciones. */
+body[data-galaxy="organizations"] .organizacion-card .mark.organization-logo,
+body[data-galaxy="organizations"] .universidad-link .universidad-mark.organization-logo {
+    border-radius: 50%;
+    overflow: hidden;
+}
+body[data-galaxy="organizations"] .organization-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Estado de las organizaciones en el directorio y sus fichas. */
+.organizacion-status { display: block; margin-top: .5rem; color: var(--gold); font: 600 .68rem/1.4 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.bastion-ficha .estado-inactivo, .entidad-ficha .estado-inactivo { color: var(--muted); }

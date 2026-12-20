@@ -1,0 +1,161 @@
+/* Ficha narrativa: el retrato y la biografía son el centro de la página. */
+body[data-galaxy="dossiers"] .expedient-page {
+    width: min(1120px, 88%);
+}
+
+body[data-galaxy="dossiers"] .dossier-sequence {
+    margin-bottom: 3rem;
+}
+
+.dossier-hero {
+    grid-template-columns: minmax(210px, 330px) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    padding: 1rem 0 3rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(155, 130, 123, .25);
+}
+
+.dossier-hero .identity-photo {
+    position: relative;
+}
+
+.dossier-hero .identity-photo::after {
+    content: "✦";
+    position: absolute;
+    left: 50%;
+    bottom: -1.15rem;
+    transform: translateX(-50%);
+    color: #d7ad60;
+    background: #130f13;
+    padding: 0 .7rem;
+}
+
+body[data-galaxy="dossiers"] .dossier-hero .photo-frame {
+    background: transparent;
+}
+
+.dossier-description {
+    max-width: 57ch;
+    color: #ccc6ce;
+}
+
+.dossier-introduction .dossier-quote {
+    margin: 1.5rem 0 0;
+    padding: 0 0 0 1.2rem;
+    border: 0;
+    border-left: 1px solid #7a6260;
+    background: transparent;
+}
+
+body[data-galaxy="dossiers"] .dossier-quote blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #d7ad60;
+    font: italic 1.08rem/1.6 Georgia, serif;
+}
+
+.dossier-quote:has(.file-unknown) { display: none; }
+
+.dossier-facts {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(155, 130, 123, .18);
+}
+
+.facts-heading {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin-bottom: 1.4rem;
+}
+
+.facts-heading span { color: #d7ad60; font-size: .75rem; }
+.facts-heading h2 {
+    margin: 0;
+    color: #f2eee8;
+    font: 400 1.45rem/1.25 Georgia, serif;
+}
+
+body[data-galaxy="dossiers"] .dossier-facts .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 1.3rem 2rem;
+    border: 0;
+}
+
+body[data-galaxy="dossiers"] .dossier-facts .identity-field {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+body[data-galaxy="dossiers"] .dossier-facts .identity-field span {
+    color: #8f7772;
+    font: 600 .7rem/1.4 Arial, sans-serif;
+    letter-spacing: .12em;
+}
+
+body[data-galaxy="dossiers"] .dossier-facts .identity-field strong {
+    color: #e7e1e4;
+    font: 1rem/1.5 Georgia, serif;
+}
+
+.facts-more { margin-top: 1.5rem; }
+.facts-more summary {
+    display: inline-block;
+    cursor: pointer;
+    color: #d7ad60;
+    font: 600 .75rem/1.4 Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    list-style: none;
+    border-bottom: 1px solid #705857;
+    padding-bottom: .35rem;
+}
+.facts-more summary::-webkit-details-marker { display: none; }
+.facts-more summary::after { content: ' +'; }
+.facts-more[open] summary::after { content: ' −'; }
+.facts-more .additional-data { margin-top: 1.4rem; }
+.character-status { color: #bdb7bf; font: .9rem/1.6 Georgia, serif; }
+.character-status strong { color: #e7e1e4; font-weight: 400; }
+
+body[data-galaxy="dossiers"] .dossier-layout {
+    display: block;
+    max-width: 850px;
+    margin: 4rem auto 0;
+}
+
+body[data-galaxy="dossiers"] .file-section {
+    margin-bottom: 3.5rem;
+    padding-bottom: 3rem;
+}
+
+body[data-galaxy="dossiers"] .sheet-heading h2 {
+    font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+}
+
+body[data-galaxy="dossiers"] .file-text p,
+body[data-galaxy="dossiers"] .relations-file {
+    max-width: none;
+}
+
+@media (max-width: 760px) {
+    .dossier-hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 0;
+    }
+    .dossier-hero .identity-photo { width: min(75%, 260px); }
+    .dossier-introduction { text-align: center; }
+    .dossier-description { text-align: left; }
+    .dossier-introduction .dossier-quote { text-align: left; }
+    .dossier-quicklinks { justify-content: center; }
+    body[data-galaxy="dossiers"] .dossier-facts .identity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    body[data-galaxy="dossiers"] .dossier-layout { margin-top: 3rem; }
+}

@@ -1,0 +1,86 @@
+/* Directorio de personajes: tarjetas compactas y retratos proporcionados.
+   Este archivo se carga después de los estilos locales del directorio. */
+#personajes {
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+#personajes .character-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#personajes .character-card {
+    min-height: 0;
+    padding: 0 0 1.2rem;
+    background: #1c171c;
+    border: 1px solid rgba(155, 130, 123, .2);
+}
+
+#personajes .character-card .character-header {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+#personajes .character-card .character-portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#personajes .character-card .character-title {
+    gap: 7px;
+    padding: 1rem 1.1rem 0;
+}
+
+#personajes .character-card .character-title h3 {
+    font: 400 1.15rem/1.25 Georgia, serif;
+    color: #f2eee8;
+}
+
+#personajes .character-card .classification {
+    color: #d7ad60;
+    font-size: .72rem;
+    letter-spacing: .1em;
+}
+
+#personajes .character-card .character-description {
+    width: auto;
+    margin: .75rem 1.1rem 0;
+    color: #c9c4ca;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+#personajes .character-card .card-line {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    #personajes .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    #personajes .character-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}
+
+/* Buscador ligero sobre el fondo del directorio. */
+#personajes .archive-query { background: transparent; border: 0; box-shadow: none; }
+#personajes .archive-search label,
+#personajes .archive-classification-head span,
+#personajes .archive-filter,
+#personajes .archive-search-mark { color: var(--gold); }
+#personajes .archive-search input::placeholder { color: #d7ad60; opacity: .8; }
+
+/* En monitores amplios, aprovechar más anchura sin alterar ventanas medianas. */
+@media (min-width: 1500px) {
+    #personajes { max-width: none; padding-inline: clamp(32px, 3vw, 72px); }
+}
+
+/* Las frases pendientes no ocupan espacio en la tarjeta. */
+#personajes .character-description:empty { display: none; }

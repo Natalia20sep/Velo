@@ -1,0 +1,34 @@
+/* Índice de lectura: grupos compactos y cómodos de explorar. */
+.relatos-search { display: block; max-width: 34rem; margin: 0 0 2rem; }
+.relatos-search span { display: block; margin-bottom: .6rem; color: var(--gold-light); font: .75rem/1.3 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.relatos-search input { width: 100%; padding: .9rem 1rem; color: var(--ink); background: rgba(33,27,32,.7); border: 1px solid rgba(215,173,96,.35); font: 1rem Georgia, serif; }
+.relatos-search input:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.relatos-group { margin: 0 0 1rem; border: 1px solid rgba(215,173,96,.25); background: rgba(33,27,32,.55); }
+.relatos-group > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.3rem 1.5rem; color: var(--ink); font: 1.3rem Georgia, serif; }
+.relatos-group > summary::marker { color: var(--gold); }
+.relatos-group > summary small { flex: 0 0 auto; color: var(--gold-light); font: .72rem Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.relatos-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.5rem; padding: 0 1.5rem 1.5rem; }
+.relato-item { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid rgba(215,173,96,.16); color: var(--ink); font: 1rem/1.4 Georgia, serif; }
+.relato-item span:last-child { color: var(--gold); }
+.relato-item:hover, .relato-item:focus-visible { color: var(--gold-light); }
+.relato-item[hidden], .relatos-group[hidden] { display: none; }
+.story-document .archive-gallery { display: grid; gap: 1rem; }
+.story-document .archive-image img { max-width: 100%; height: auto; }
+.story-archive-link { display: inline-block; margin-top: 2rem; }
+@media (max-width: 650px) { .relatos-list { grid-template-columns: 1fr; } }
+
+
+/* Ain Sof: lectura paralela del texto y su traducción. */
+.story-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); }
+.story-column h2 { color: var(--gold-light); font: 1.15rem/1.3 Georgia, serif; margin: 0 0 1.5rem; }
+.story-column p { margin: 0 0 .45rem; }
+.story-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-top: 3rem; }
+.story-images figure { margin: 0; }
+.story-images img { display: block; width: 100%; height: auto; }
+.story-images figcaption { margin-top: .5rem; color: var(--gold-light); font: .8rem/1.4 Arial, sans-serif; }
+@media (max-width: 650px) { .story-columns { grid-template-columns: 1fr; } }
+
+/* Reproductor del relato Ain Sof. */
+.story-audio { margin: 0 0 2rem; padding: 1.2rem 1.4rem; border: 1px solid rgba(206, 166, 142, .25); background: rgba(57, 28, 48, .35); }
+.story-audio h2 { margin: 0 0 .8rem; color: #e3c18a; font-size: 1rem; }
+.story-audio audio { display: block; width: min(100%, 600px); }

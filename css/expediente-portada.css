@@ -1,0 +1,242 @@
+/* Lenguaje visual de la portada aplicado a las fichas de personaje. */
+body[data-galaxy="dossiers"] {
+    background: #130f13;
+    color: #f2eee8;
+}
+
+
+body[data-galaxy="dossiers"] > nav {
+    background: rgba(19, 15, 19, .96);
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: none;
+}
+
+body[data-galaxy="dossiers"] .expedient-page::before {
+    display: none;
+}
+
+body[data-galaxy="dossiers"] .dossier-hero {
+    position: relative;
+    grid-template-columns: minmax(190px, 280px) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: linear-gradient(120deg, #291821, #1a1519 75%);
+    border: 1px solid rgba(155, 130, 123, .16);
+}
+
+body[data-galaxy="dossiers"] .dossier-hero .identity-photo::after {
+    display: none;
+}
+
+body[data-galaxy="dossiers"] .dossier-hero .photo-frame {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    border: 0;
+    box-shadow: none;
+}
+
+body[data-galaxy="dossiers"] .dossier-introduction h1,
+body[data-galaxy="dossiers"] .sheet-heading h2,
+body[data-galaxy="dossiers"] .facts-heading h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: #f2eee8;
+    letter-spacing: 0;
+    text-shadow: none;
+}
+
+body[data-galaxy="dossiers"] .dossier-description,
+body[data-galaxy="dossiers"] .file-text p,
+body[data-galaxy="dossiers"] .relations-file {
+    font-family: Georgia, serif;
+    color: #c9c4ca;
+    line-height: 1.75;
+}
+
+body[data-galaxy="dossiers"] .dossier-facts {
+    max-width: none;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+body[data-galaxy="dossiers"] .dossier-layout {
+    max-width: none;
+    margin-top: 3rem;
+}
+
+body[data-galaxy="dossiers"] .dossier-main {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+body[data-galaxy="dossiers"] .file-section {
+    border-bottom-color: rgba(255, 255, 255, .1);
+}
+
+/* No estirar una única fotografía hasta el ancho de la sección. */
+body[data-galaxy="dossiers"] .photo-records {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 190px));
+    justify-content: start;
+    gap: 1rem;
+}
+
+body[data-galaxy="dossiers"] .record-photo {
+    width: 100%;
+    padding: 0;
+    background: #1a1519;
+    border: 1px solid rgba(155, 130, 123, .18);
+    box-shadow: none;
+}
+
+body[data-galaxy="dossiers"] .record-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+body[data-galaxy="dossiers"] .record-photo figcaption {
+    padding: .65rem;
+    color: #9c837c;
+    font: .7rem/1.3 Arial, sans-serif;
+    letter-spacing: .08em;
+}
+
+body[data-galaxy="dossiers"] .story-reader summary {
+    background: transparent;
+    border-color: #8f7772;
+    color: #f2eee8;
+}
+
+body[data-galaxy="dossiers"] .story-reader summary:hover,
+body[data-galaxy="dossiers"] .story-reader summary:focus-visible {
+    background: #2d1622;
+}
+
+/* Controles con el mismo acabado sencillo que los botones del índice. */
+body[data-galaxy="dossiers"] .dossier-step,
+body[data-galaxy="dossiers"] .back-button,
+body[data-galaxy="dossiers"] .connection-links a,
+body[data-galaxy="dossiers"] .story-reader summary {
+    background: transparent;
+    border: 1px solid #8f7772;
+    border-radius: 0;
+    box-shadow: none;
+    color: #f2eee8;
+    text-shadow: none;
+    transition: background .2s, border-color .2s;
+}
+body[data-galaxy="dossiers"] .dossier-step:hover,
+body[data-galaxy="dossiers"] .back-button:hover,
+body[data-galaxy="dossiers"] .connection-links a:hover,
+body[data-galaxy="dossiers"] .story-reader summary:hover {
+    background: #2d1622;
+    border-color: #b79e93;
+    box-shadow: none;
+    transform: none;
+}
+body[data-galaxy="dossiers"] .dossier-arrow {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #d7ad60;
+}
+body[data-galaxy="dossiers"] .dossier-step-copy small {
+    color: #d7ad60;
+    font: .7rem/1.3 Arial, sans-serif;
+    letter-spacing: .1em;
+}
+body[data-galaxy="dossiers"] .dossier-step-copy strong {
+    color: #f2eee8;
+    font: .9rem/1.3 Georgia, serif;
+}
+body[data-galaxy="dossiers"] .connection-card {
+    background: linear-gradient(145deg, #291821, #1a1519);
+    border-color: rgba(155, 130, 123, .18);
+}
+body[data-galaxy="dossiers"] .relation-entry { margin: 0 0 .45rem; }
+body[data-galaxy="dossiers"] .relation-entry a { color: #d7ad60; text-decoration: underline; text-underline-offset: .2em; }
+body[data-galaxy="dossiers"] .file-section[hidden] { display: none; }
+
+@media (max-width: 760px) {
+    body[data-galaxy="dossiers"] .dossier-hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    body[data-galaxy="dossiers"] .dossier-hero .identity-photo {
+        width: min(100%, 220px);
+        margin: 0 auto;
+    }
+    body[data-galaxy="dossiers"] .photo-records {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 160px));
+    }
+}
+
+/* En escritorio el expediente aprovecha el ancho de la pantalla. */
+@media (min-width: 1000px) {
+    body[data-galaxy="dossiers"] .expedient-page {
+        width: calc(100% - 8vw);
+        max-width: 1800px;
+    }
+    body[data-galaxy="dossiers"] .dossier-main {
+        max-width: none;
+        width: 100%;
+    }
+    body[data-galaxy="dossiers"] .dossier-hero {
+        grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+    }
+    body[data-galaxy="dossiers"] .dossier-hero .photo-frame {
+        max-width: 340px;
+    }
+    body[data-galaxy="dossiers"] .dossier-description {
+        max-width: 85ch;
+    }
+}
+
+
+/* Reparto por columnas: se completa cada columna antes de pasar a la siguiente. */
+body[data-galaxy="dossiers"] .relations-file {
+    display: grid;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+body[data-galaxy="dossiers"] .relations-file:has(> .relation-entry:nth-child(6)) {
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--relation-rows-two), auto);
+}
+body[data-galaxy="dossiers"] .relations-file:has(> .relation-entry:nth-child(11)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--relation-rows-three), auto);
+}
+body[data-galaxy="dossiers"] .relation-entry { min-width: 0; padding: .5rem 0; margin: 0; }
+@media (max-width: 1000px) {
+    body[data-galaxy="dossiers"] .relations-file:has(> .relation-entry:nth-child(11)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(var(--relation-rows-two), auto);
+    }
+}
+@media (max-width: 650px) {
+    body[data-galaxy="dossiers"] .relations-file:has(> .relation-entry:nth-child(6)),
+    body[data-galaxy="dossiers"] .relations-file:has(> .relation-entry:nth-child(11)) {
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+    }
+}
+
+
+/* Acceso compacto a la lectura completa de cada personaje. */
+body[data-galaxy="dossiers"] .story-reading-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 1.1rem; padding: .55rem 1rem;
+    border: 1px solid rgba(215, 173, 96, .65); background: rgba(69, 13, 37, .7);
+    color: #efd18b; font: 600 .72rem/1.2 Arial, sans-serif; letter-spacing: .1em;
+    text-transform: uppercase; cursor: pointer; transition: background .2s, border-color .2s;
+}
+body[data-galaxy="dossiers"] .story-reading-button:hover,
+body[data-galaxy="dossiers"] .story-reading-button:focus-visible {
+    background: #57234f; border-color: #efd18b; outline-offset: 3px;
+}

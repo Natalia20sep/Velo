@@ -48,13 +48,20 @@ main.gallery-page {
 
 .gallery-item {
     position: relative;
+    display: block;
     width: 100%;
     margin-bottom: 18px;
+    padding: 0;
     break-inside: avoid;
     overflow: hidden;
     cursor: pointer;
     background: var(--panel);
-    border: 1px solid rgba(216, 184, 106, .1);
+    border: 1px solid rgba(149, 125, 119, .1);
+}
+
+.gallery-item:focus-visible {
+    outline: 2px solid #d7ad60;
+    outline-offset: 3px;
 }
 
 .gallery-item img {
@@ -92,7 +99,7 @@ main.gallery-page {
     align-items: center;
     justify-content: center;
     padding: 50px 90px;
-    background: rgba(4, 5, 8, .96);
+    background: rgba(13, 10, 13, .96);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -145,7 +152,7 @@ main.gallery-page {
     width: 48px;
     height: 48px;
     border: 1px solid var(--line);
-    background: rgba(9, 18, 38, .8);
+    background: rgba(27, 22, 26, .8);
     color: var(--ink);
     cursor: pointer;
     transition: color .2s ease, border-color .2s ease, background .2s ease;
