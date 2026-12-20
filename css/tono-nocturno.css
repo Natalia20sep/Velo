@@ -300,3 +300,19 @@ body main :is(p, .relation-entry, .file-text, .geo-record-body, .archive-documen
   body > nav .navlinks > .nav-dropdown > .nav-world-link[aria-current] { color: #efd18b; }
   body > nav :is(a, button):focus-visible { outline: 2px solid #efd18b; outline-offset: 3px; }
 }
+
+
+/* En teléfonos, el fondo y el documento ocupan todo el ancho visible. */
+@media (max-width: 800px) {
+  html { width: 100%; min-width: 0; }
+  body {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    background-attachment: scroll;
+  }
+  body.mundo-page { width: 100%; min-width: 100%; max-width: 100%; }
+  body.mundo-page .mundo-content { width: 100%; max-width: 100%; min-width: 0; }
+}
