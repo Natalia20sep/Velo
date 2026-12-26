@@ -1,0 +1,144 @@
+/* VELO: presentación para teléfonos, manteniendo el diseño de escritorio. */
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-width: 0; overflow-x: clip; }
+  body, body.mundo-page, body[data-galaxy] { background-attachment: scroll; }
+  img, video, iframe { max-width: 100%; }
+  input, select, textarea { font-size: 16px; }
+  main, section, article, .mundo-content, .dossier-main { min-width: 0; }
+  h1, h2, h3, p, a { overflow-wrap: break-word; }
+  :is(a, button, summary, input, select):focus-visible { outline: 2px solid #efd18b; outline-offset: 3px; }
+
+  /* Menú común y portada. */
+  body > nav { min-height: 64px; padding: 10px 5%; }
+  body > nav .logo { font-size: 1.15rem; }
+  body > nav .nav-toggle { min-height: 44px; }
+  body > nav .navlinks { max-height: calc(100dvh - 64px); padding: .5rem 5% max(1.25rem, env(safe-area-inset-bottom)); }
+  body > nav .navlinks > .nav-dropdown > .nav-world-link, body > nav .navlinks > a { min-height: 50px; }
+  body > nav .navlinks > .nav-dropdown > .nav-world-toggle { min-height: 44px; }
+  .topbar { padding: 14px 5%; }
+  .topbar .menu-toggle { min-height: 44px; min-width: 68px; }
+  .topbar nav { max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; gap: 1rem; padding: 1.2rem 5% max(1.4rem, env(safe-area-inset-bottom)); }
+  .topbar nav > a, .topbar .nav-world-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .topbar .nav-world-toggle { min-height: 44px; min-width: 88px; padding: .65rem .8rem; border: 1px solid rgba(239,209,139,.38); }
+  .topbar .nav-dropdown-menu a { min-height: 44px; display: flex; align-items: center; }
+  .hero { min-height: min(760px, 100svh); }
+  .hero-content { width: auto; margin: 95px 5% 75px; }
+  .hero h1 { font-size: clamp(4.3rem, 19vw, 6rem); }
+  .hero-quote { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .section { padding: 64px 5%; }
+  .section h2 { font-size: clamp(2rem, 9vw, 3rem); }
+  .character-grid { gap: .75rem; }
+  .characters .portrait { height: auto; aspect-ratio: 3 / 4; }
+  .portrait div { padding: .85rem; }
+  .portrait h3 { font-size: clamp(1.15rem, 5vw, 1.6rem); }
+  .faction-grid > a { padding: 1.6rem; }
+  .faction-grid h3 { font-size: 2.25rem; }
+  .sub-links { gap: .4rem 1.4rem; }
+  .site-footer, .velo-footer, body > footer { gap: 1rem; padding: 2rem 5% max(2rem, env(safe-area-inset-bottom)); }
+
+  /* Portadas de secciones y lectura. */
+  body.mundo-page { padding: 100px 5% 3rem; }
+  body.mundo-page .mundo-content { width: 100%; max-width: 100%; }
+  .mundo-hero { padding: 1.5rem .3rem 3.2rem; }
+  .mundo-hero h1 { font-size: clamp(2.7rem, 12vw, 4rem); line-height: 1.1; }
+  .mundo-subtitle { font-size: .98rem; line-height: 1.65; }
+  body[data-galaxy="world"] .mundo-section-list { width: 100%; grid-template-columns: minmax(0, 1fr); gap: .8rem; padding: 0; margin: 1.6rem 0 3rem; }
+  body[data-galaxy="world"] .mundo-section-row { min-height: 0; padding: 1.35rem; }
+  body[data-galaxy="world"] .mundo-section-copy h2 { font-size: 1.65rem; }
+  .mundo-access-button { min-height: 46px; }
+  .world-explore-heading h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.15; }
+  .editorial-page, .reading-page, .cronologia-page { width: 90%; padding-top: 100px; }
+  .editorial-title { font-size: clamp(2.2rem, 10vw, 3.2rem); line-height: 1.1; }
+  .reading-prose p, .mundo-text p { font-size: 1rem; line-height: 1.75; }
+  .story-columns, .relatos-list { grid-template-columns: minmax(0, 1fr); }
+  .story-audio { padding: 1rem; }
+
+  /* Personajes: una tarjeta por fila y retrato de tamaño contenido. */
+  #personajes { width: 100%; padding: 100px 5% 3rem; }
+  #personajes .character-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  #personajes .character-card { padding: 0; }
+  #personajes .character-card .character-header { grid-template-columns: minmax(100px, 35%) minmax(0, 1fr); align-items: stretch; }
+  #personajes .character-card .character-photo-column { min-width: 0; }
+  #personajes .character-card .character-portrait { width: 100%; height: auto; min-height: 100%; aspect-ratio: 1; object-fit: cover; }
+  #personajes .character-card .character-title { justify-content: center; padding: 1rem; }
+  #personajes .character-card .character-title h3 { font-size: 1.12rem; }
+  #personajes .character-card .classification { font-size: .68rem; }
+  #personajes .character-card .character-description { margin: 0 1rem 1rem; }
+  #personajes .archive-query { gap: 1rem; }
+  #personajes .archive-search input { min-height: 48px; }
+
+  /* Expedientes y vínculos. */
+  body[data-galaxy="dossiers"] .expedient-page { width: 90%; padding: 95px 0 3rem; }
+  body[data-galaxy="dossiers"] .dossier-sequence { gap: .4rem; margin: 1rem 0 1.4rem; }
+  body[data-galaxy="dossiers"] .dossier-step { min-width: 0; min-height: 48px; padding: .55rem; }
+  body[data-galaxy="dossiers"] .dossier-step-copy strong { font-size: .75rem; overflow-wrap: anywhere; }
+  body[data-galaxy="dossiers"] .dossier-hero { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 1.25rem; }
+  body[data-galaxy="dossiers"] .dossier-hero .identity-photo { width: min(58%, 200px); margin: 0 auto; }
+  body[data-galaxy="dossiers"] .dossier-introduction h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  body[data-galaxy="dossiers"] .dossier-description, body[data-galaxy="dossiers"] .file-text p { font-size: 1rem; line-height: 1.7; }
+  body[data-galaxy="dossiers"] .dossier-quicklinks { gap: .5rem 1rem; }
+  body[data-galaxy="dossiers"] .dossier-quicklinks a { padding: .55rem 0; }
+  body[data-galaxy="dossiers"] .identity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  body[data-galaxy="dossiers"] .dossier-layout { margin-top: 1.8rem; }
+  body[data-galaxy="dossiers"] .photo-records { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  body[data-galaxy="dossiers"] .photo-records > :only-child { max-width: 170px; }
+  body[data-galaxy="dossiers"] .connection-grid { grid-template-columns: minmax(0, 1fr); }
+  .bonds-page { width: 90%; padding: 100px 0 3rem; }
+  .bonds-header { margin-bottom: 2rem; }
+  .bonds-header h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .bonds-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .bonds-directory { position: static; }
+  .bonds-search input { font-size: 16px; min-height: 48px; }
+  .bonds-people { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 250px; gap: .3rem; }
+  .bonds-person { min-height: 52px; padding: .35rem; gap: .5rem; font-size: .85rem; }
+  .bonds-person img { width: 38px; height: 44px; }
+  .bonds-detail { scroll-margin-top: 80px; }
+  .bonds-feature { grid-template-columns: minmax(80px, 105px) minmax(0, 1fr); padding: 1rem; gap: 1rem; }
+  .bonds-feature h2 { font-size: 1.55rem; }
+  .bonds-links { grid-template-columns: minmax(0, 1fr); }
+  .bonds-filter { min-height: 42px; }
+
+  /* Geografía, archivo y visores. */
+  body.mundo-page[data-galaxy="geography"] { padding: 100px 5% 3rem; }
+  body[data-galaxy="geography"] .mundo-mapa { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; gap: 1rem; }
+  body[data-galaxy="geography"] .directorio-lista { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  body[data-galaxy="geography"] .lugar-portada { height: auto; aspect-ratio: 16 / 9; }
+  body[data-galaxy="geography"] .categoria-cabecera { align-items: flex-start; gap: .8rem; }
+  body[data-galaxy="geography"] .categoria-cabecera h3 { font-size: 1.65rem; }
+  .archive-page { width: 90%; padding-top: 100px; }
+  .archive-feature-grid, .archive-collection-grid, .archive-path-grid, .archive-list { grid-template-columns: minmax(0, 1fr); }
+  .archive-feature { min-height: 220px; }
+  .archive-query, body[data-galaxy="archive"] .archive-query { grid-template-columns: minmax(0, 1fr); }
+  .archive-filter-menu .archive-filters { width: min(100%, 390px); }
+  .archive-modal, .geo-record { padding: 8px; }
+  .archive-document, .geo-record-window { width: 100%; max-height: calc(100dvh - 16px); }
+  body[data-galaxy="archive"] .archive-document-content { max-height: calc(100dvh - 130px); padding: 1.2rem; }
+  body[data-galaxy="archive"] .archive-document-content > h2 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+  .geo-record-heading { padding: 3.6rem 1.1rem 1.2rem; }
+  .geo-record-body { padding: 1.2rem; }
+  .geo-record-body .lugar-galeria { grid-template-columns: minmax(0, 1fr); }
+  .geo-viewer-window { width: 100%; height: min(94dvh, 900px); min-height: 0; padding: 3.5rem .6rem 1rem; }
+  .velo-image-viewer { width: 96vw; max-height: 96dvh; padding: .6rem; }
+  .velo-image-full { max-height: calc(96dvh - 8rem); }
+  .archive-record, .organizacion-card, .bonds-link, .relato-item { min-width: 0; }
+  .archive-record h3, .organizacion-card h3, .bonds-link h4 { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .bonds-people { grid-template-columns: minmax(0, 1fr); }
+  body[data-galaxy="dossiers"] .identity-grid { grid-template-columns: minmax(0, 1fr); }
+  .bonds-feature { grid-template-columns: 80px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar nav, body > nav .navlinks { scroll-behavior: auto; }
+}
+@media (max-width: 700px) {
+  .organizaciones-section, .bastion-page { padding: 100px 5% 3rem; }
+  .organizaciones-grid, .bastion-departments, .bastion-unknown-grid, .bastion-index,
+  .bastion-overview-grid, .entidad-overview-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .organizacion-card, .bastion-institution, .bastion-prison-content, .entidad-ficha, .entidad-symbol { padding: 1.3rem; }
+  .bastion-history-text p, .bastion-intro, .entidad-intro, .entidad-wide-content p { font-size: 1rem; line-height: 1.75; }
+  .organizacion-card-link, .bastion-back, .entidad-back, .archive-filter { min-height: 44px; }
+  #personajes .archive-filters { gap: .35rem .7rem; }
+  #personajes .archive-filter { padding: .5rem .3rem; }
+}
