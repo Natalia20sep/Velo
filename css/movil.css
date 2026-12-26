@@ -142,3 +142,16 @@
   #personajes .archive-filters { gap: .35rem .7rem; }
   #personajes .archive-filter { padding: .5rem .3rem; }
 }
+
+/* Las luces decorativas no deben ensanchar el documento en teléfonos. */
+@media (max-width: 800px) {
+  section::after { display: none; }
+  body > nav, .topbar {
+    box-sizing: border-box;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  body > nav .nav-toggle, .topbar .menu-toggle { flex: 0 0 auto; }
+}
